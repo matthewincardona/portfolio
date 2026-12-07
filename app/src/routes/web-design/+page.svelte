@@ -1,4 +1,7 @@
 <script>
+	import LaptopMockup from '$lib/LaptopMockup.svelte';
+	import mockupScreen from '$lib/assets/mockups/web-design-screen.webp';
+	import Accessibility from 'carbon-icons-svelte/lib/Accessibility.svelte';
 	import mEducationHome from '$lib/assets/web design/mEducation Home.webm';
 	import mEducationFoldscope from '$lib/assets/web design/mEducation Foldscope.webm';
 	import stssIncHome from '$lib/assets/web design/STSS Inc Home.webm';
@@ -19,6 +22,7 @@
 		<div class="case-study__title">
 			<p>Case Studies</p>
 			<h1>Freelance Web Design</h1>
+			<LaptopMockup src={mockupScreen} position="top left" alt="mEducation Alliance home page with the headline Wondrous Learning" />
 			<!-- <ul class="tag-container">
 				<li class="project-tag"><span>Founder</span></li>
 				<li class="project-tag"><span>Web Designer</span></li>
@@ -147,40 +151,42 @@
 				<a href="https://stssinc.com" target="_blank">Yvette Simmons</a>
 			</h2>
 
-			<p>
-				Designed and developed a custom website for local author Yvette Simmons to showcase her work
-				and connect with readers.
-			</p>
-			<ul>
-				<li>
-					<strong>Enhanced Storytelling:</strong> Crafted compelling narrative sections that highlight
-					Yvette's personal journey and professional accomplishments to create authentic visitor engagement
-				</li>
-				<li>
-					<strong>Visual Appeal:</strong> Integrated vibrant imagery and thoughtful animations that capture
-					her dynamic personality and literary voice
-				</li>
-				<li>
-					<strong>User Engagement:</strong> Strategically placed call-to-action buttons to drive book
-					purchases, event registrations, and newsletter signups
-				</li>
-				<li>
-					<strong>Accessibility:</strong> Implemented WCAG standards to ensure the site is fully navigable
-					and inclusive for all visitors
-				</li>
-			</ul>
+			<div class="card">
+				<p>
+					Designed and developed a custom website for local author Yvette Simmons to showcase her work
+					and connect with readers.
+				</p>
+				<ul>
+					<li>
+						<strong>Enhanced Storytelling:</strong> Crafted compelling narrative sections that highlight
+						Yvette's personal journey and professional accomplishments to create authentic visitor engagement
+					</li>
+					<li>
+						<strong>Visual Appeal:</strong> Integrated vibrant imagery and thoughtful animations that capture
+						her dynamic personality and literary voice
+					</li>
+					<li>
+						<strong>User Engagement:</strong> Strategically placed call-to-action buttons to drive book
+						purchases, event registrations, and newsletter signups
+					</li>
+					<li>
+						<strong>Accessibility:</strong> Implemented WCAG standards to ensure the site is fully navigable
+						and inclusive for all visitors
+					</li>
+				</ul>
 
-			<h3>Accessibility Enhancements:</h3>
-			<ul>
-				<li>Added descriptive alt text to images for screen readers.</li>
-				<li>Conducted thorough screen reader testing to improve navigation.</li>
-				<li>Ensured full keyboard accessibility for all interactive elements.</li>
-				<li>Adjusted color contrast to meet WCAG guidelines for readability.</li>
-				<li>Assigned appropriate ARIA roles to buttons and navigation elements.</li>
-				<li>
-					Refined the HTML structure and heading hierarchy for better screen reader interpretation.
-				</li>
-			</ul>
+				<h3 class="icon-heading"><Accessibility size={24} aria-hidden="true" />Accessibility Enhancements:</h3>
+				<ul>
+					<li>Added descriptive alt text to images for screen readers.</li>
+					<li>Conducted thorough screen reader testing to improve navigation.</li>
+					<li>Ensured full keyboard accessibility for all interactive elements.</li>
+					<li>Adjusted color contrast to meet WCAG guidelines for readability.</li>
+					<li>Assigned appropriate ARIA roles to buttons and navigation elements.</li>
+					<li>
+						Refined the HTML structure and heading hierarchy for better screen reader interpretation.
+					</li>
+				</ul>
+			</div>
 			<div class="case-study__row">
 				<video src={yvetteHome} loading="lazy" autoplay="true" controls="true" muted="true"></video>
 

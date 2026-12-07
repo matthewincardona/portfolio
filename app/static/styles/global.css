@@ -8,6 +8,18 @@ ROOT COLORS
 	--body-color: #101010;
 	--accent-color: #3a89b6;
 	--cta-color: #e40066;
+	--heading-in-card-color: #3a3a3c;
+
+	/* type scale (major third) */
+	--font-display: 3.815rem; /* 61.04px */
+	--font-h1: 3.052rem; /* 48.83px */
+	--font-h2: 2.441rem; /* 39.06px */
+	--font-h3: 1.953rem; /* 31.25px */
+	--font-h4: 1.563rem; /* 25px */
+	--font-h5: 1.25rem; /* 20px */
+	--font-h6: 1rem; /* 16px */
+	--font-base: 1rem; /* 16px */
+	--font-small: 0.8rem; /* 12.8px */
 }
 
 /* set background image and an overlay */
@@ -73,8 +85,8 @@ hr {
 h1 {
 	font-family: 'Major Mono Display', monospace;
 	color: var(--header-color);
-	font-size: clamp(2rem, 6vw, 3.5rem);
-	line-height: normal;
+	font-size: var(--font-h1);
+	line-height: 1.1;
 	font-style: normal;
 	font-weight: 400;
 	letter-spacing: -4px;
@@ -95,12 +107,35 @@ h1 {
 	}
 }
 
+small {
+	font-size: var(--font-small);
+}
+
+/* headings keep their full size on phones; long single words hyphenate instead of overflowing */
+h1,
+h2,
+h3,
+h4 {
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+/* the home hero keeps its original sizes */
+.hero h1 {
+	font-size: clamp(2rem, 6vw, 3.5rem);
+	line-height: normal;
+}
+
+.hero p {
+	font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+
 h2 {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--header-color);
-	font-size: clamp(1.6rem, 4vw, 1.8rem);
+	font-size: var(--font-h2);
 	letter-spacing: 4%;
-	line-height: 140%;
+	line-height: 1.15;
 	margin-bottom: 15px;
 	font-weight: 400;
 }
@@ -108,18 +143,18 @@ h2 {
 h3 {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--header-color);
-	font-size: clamp(1.2rem, 4vw, 1.4rem);
+	font-size: var(--font-h3);
 	letter-spacing: 4%;
-	line-height: 140%;
+	line-height: 1.2;
 	margin-bottom: 15px;
 }
 
 h4 {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--header-color);
-	font-size: clamp(1.2rem, 4vw, 1.4rem);
+	font-size: var(--font-h4);
 	letter-spacing: 4%;
-	line-height: 140%;
+	line-height: 1.25;
 	margin-bottom: 20px;
 	font-weight: 800;
 }
@@ -127,23 +162,46 @@ h4 {
 h5 {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--header-color);
-	font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+	font-size: var(--font-h5);
 	letter-spacing: 4%;
 	line-height: 140%;
 	margin-bottom: 20px;
 	font-weight: 400;
 }
 
+h6 {
+	font-family: 'JetBrains Mono', monospace;
+	color: var(--header-color);
+	font-size: var(--font-h6);
+	letter-spacing: 4%;
+	line-height: 140%;
+	margin-bottom: 15px;
+	font-weight: 700;
+}
+
+/* phones: headings step down one level of the scale so long words fit */
+@media (max-width: 480px) {
+	h1 {
+		font-size: var(--font-h2);
+	}
+	h2 {
+		font-size: var(--font-h3);
+	}
+	h3 {
+		font-size: var(--font-h4);
+	}
+}
+
 .subtitle {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--body-color);
-	font-size: clamp(0.8rem, 2.5vw, 1rem);
+	font-size: var(--font-base);
 }
 
 p {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--body-color);
-	font-size: clamp(0.8rem, 2.5vw, 1rem);
+	font-size: var(--font-base);
 	line-height: 140%;
 	margin-bottom: 0.9rem;
 }
@@ -151,16 +209,23 @@ p {
 li {
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--body-color);
-	font-size: clamp(0.8rem, 2.5vw, 1rem);
+	font-size: var(--font-base);
 }
 
 a {
 	text-decoration: none;
 	font-family: 'JetBrains Mono', monospace;
 	color: var(--body-color);
-	font-size: clamp(0.8rem, 2.5vw, 1rem);
+	font-size: var(--font-base);
 	margin: 0;
 	padding: 0;
+}
+
+/* links inside headings take the heading's type */
+:is(h1, h2, h3, h4, h5, h6) a {
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
 }
 
 nav a {
@@ -199,9 +264,48 @@ button {
 	border: none;
 }
 
+/* h3 headings with a leading carbon icon */
+.icon-heading,
+.icon-heading.case-study__section-title {
+	/* grid with a shrinkable text column so long words can wrap/hyphenate on phones */
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+}
+
+.icon-heading svg {
+	flex-shrink: 0;
+	width: 0.8em;
+	height: 0.8em;
+	fill: var(--cta-color);
+}
+
 /* ================
 UTILITIES
 =================*/
+
+/* scroll reveal: +layout.svelte adds .reveal to cards and .is-visible once they enter the viewport */
+.reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 0.6s ease-out,
+		transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
 
 .fade-up {
 	animation: fade-up 1s 0s ease-in-out both;
@@ -254,7 +358,14 @@ video {
 	margin-right: auto;
 	display: flex;
 	justify-content: center;
+	align-items: center;
+	text-align: center;
 	flex-direction: column;
+}
+
+/* laptop mockup under the title */
+.case-study__title .laptop {
+	margin-top: 32px;
 }
 
 .case-study__header {
@@ -283,13 +394,77 @@ video {
 .case-study {
 	padding-left: 20px;
 	padding-right: 20px;
+	padding-bottom: 60px;
+	background-color: #f4f4f5;
+}
+
+/* leave room for the table of contents sidebar (src/lib/TableOfContents.svelte) */
+@media (min-width: 1200px) {
+	.case-study {
+		padding-left: 270px;
+	}
+}
+
+/* land below the fixed navbar when jumping to a section */
+.case-study h2,
+.case-study h3 {
+	scroll-margin-top: 100px;
+}
+
+/* cards: give blocks of text a surface instead of floating on the page */
+.card,
+.case-study__container > div,
+.case-study__row {
+	background-color: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.07);
+	border-radius: 12px;
+	box-shadow:
+		rgba(0, 0, 0, 0.04) 0px 1px 2px,
+		rgba(0, 0, 0, 0.06) 0px 6px 20px -4px;
+	padding: clamp(20px, 3vw, 40px);
+}
+
+.card {
+	margin-top: 24px;
+	margin-bottom: 24px;
+}
+
+.card > :last-child,
+.case-study__container > div > :last-child,
+.case-study__row > :last-child {
+	margin-bottom: 0;
+}
+
+/* headings inside cards: two steps down the type scale, in off-black */
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) :is(h2, h3, h4) {
+	color: var(--heading-in-card-color);
+	margin-bottom: 12px;
+}
+
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) h2 {
+	font-size: var(--font-h4);
+}
+
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) h3 {
+	font-size: var(--font-h5);
+}
+
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) h4 {
+	font-size: var(--font-h6);
+}
+
+/* icons sit at the smaller heading's cap height */
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) .icon-heading {
+	gap: 8px;
+}
+
+:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card) .icon-heading svg {
+	width: 1em;
+	height: 1em;
 }
 
 /* section titles */
 .case-study__section-title {
-	padding: 4px 20px;
-	border: solid 2px var(--cta-color);
-	border-radius: 3px;
 	display: inline-block;
 	margin-top: 40px;
 	margin-bottom: 20px;
@@ -297,19 +472,35 @@ video {
 }
 
 .case-study__container {
-	margin-top: 100px;
+	margin-top: 32px;
 	display: grid;
 	justify-content: center;
 	align-items: flex-start;
+	align-items: stretch;
 	grid-template-columns: 1fr 0.5fr;
 	grid-template-rows: auto;
-	margin-bottom: 10vh;
-	column-gap: 10rem;
-	row-gap: 3rem;
+	margin-bottom: 40px;
+	column-gap: 24px;
+	row-gap: 24px;
+}
+
+.case-study__two-col {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	align-items: start;
+	margin-top: 24px;
+	margin-bottom: 24px;
+}
+
+.case-study .case-study__two-col > * {
+	margin-top: 0;
+	margin-bottom: 0;
 }
 
 @media (max-width: 760px) {
-	.case-study__container {
+	.case-study__container,
+	.case-study__two-col {
 		grid-template-columns: 1fr;
 	}
 	.case-study section {
@@ -331,10 +522,10 @@ video {
 
 .case-study__row {
 	display: grid;
-	grid-template-columns: 0.8fr;
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: auto;
-	padding-top: 40px;
-	padding-bottom: 40px;
+	margin-top: 24px;
+	margin-bottom: 24px;
 }
 
 .case-study__img {

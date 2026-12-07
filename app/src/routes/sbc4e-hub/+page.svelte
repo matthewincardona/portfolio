@@ -1,4 +1,7 @@
 <script>
+	import ColorPalette from 'carbon-icons-svelte/lib/ColorPalette.svelte';
+	import Map from 'carbon-icons-svelte/lib/Map.svelte';
+	import Pen from 'carbon-icons-svelte/lib/Pen.svelte';
 	import persona from '$lib/assets/sbc4e/persona.png';
 	import userJourney from '$lib/assets/sbc4e/user-journey.png';
 	import sketch1 from '$lib/assets/sbc4e/sketch1.jpg';
@@ -79,7 +82,7 @@
 
 	<!-- competitive positioning analysis -->
 	<section>
-		<h3 class="case-study__section-title">Personas & Journey Maps</h3>
+		<h3 class="icon-heading case-study__section-title"><Map size={24} aria-hidden="true" />Personas & Journey Maps</h3>
 		<div class="case-study__row">
 			<h4>Personas</h4>
 
@@ -104,7 +107,7 @@
 	<!-- start of ui/ux design section -->
 	<!-- empathy interviews -->
 	<section>
-		<h3 class="case-study__section-title">LoFi Prototypes</h3>
+		<h3 class="icon-heading case-study__section-title"><Pen size={24} aria-hidden="true" />LoFi Prototypes</h3>
 		<div class="case-study__row">
 			<h4>Sketches</h4>
 			<p>
@@ -173,7 +176,7 @@
 	<!-- mockups -->
 	<div class="bg-wrapper">
 		<section>
-			<h3 class="case-study__section-title">HiFi Prototypes</h3>
+			<h3 class="icon-heading case-study__section-title"><ColorPalette size={24} aria-hidden="true" />HiFi Prototypes</h3>
 			<div class="case-study__row">
 				<h4>Research Setup</h4>
 				<p>

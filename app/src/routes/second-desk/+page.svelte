@@ -1,4 +1,14 @@
 <script>
+	import LaptopMockup from '$lib/LaptopMockup.svelte';
+	import mockupScreen from '$lib/assets/mockups/second-desk-screen.png';
+	import ChartScatter from 'carbon-icons-svelte/lib/ChartScatter.svelte';
+	import Chat from 'carbon-icons-svelte/lib/Chat.svelte';
+	import Favorite from 'carbon-icons-svelte/lib/Favorite.svelte';
+	import Flow from 'carbon-icons-svelte/lib/Flow.svelte';
+	import Growth from 'carbon-icons-svelte/lib/Growth.svelte';
+	import Product from 'carbon-icons-svelte/lib/Product.svelte';
+	import Rocket from 'carbon-icons-svelte/lib/Rocket.svelte';
+	import UserMultiple from 'carbon-icons-svelte/lib/UserMultiple.svelte';
 	import Zoom from 'svelte-medium-image-zoom';
   	import 'svelte-medium-image-zoom/dist/styles.css';
 	import competitivePositioningAnalysis1 from '$lib/assets/second desk/competitive positioning analysis 1.png';
@@ -34,6 +44,7 @@
 			<div class="case-study__title">
 				<p>Case Study</p>
 				<h1>Second Desk</h1>
+				<LaptopMockup src={mockupScreen} alt="Second Desk landing page with the headline Run Your Favorite Apps, Anywhere" />
 			</div>
 			<div class="case-study__container">
 				<div>
@@ -84,7 +95,7 @@
 	<section>
 		<h2 class="case-study__section-title">Product Strategy</h2>
 		<div class="case-study__row">
-			<h3>Competitive Positioning Analysis</h3>
+			<h3 class="icon-heading"><ChartScatter size={24} aria-hidden="true" />Competitive Positioning Analysis</h3>
 			<p>
 				To understand our place in this growing market, we compared ourselves to a variety of
 				Desktop-As-A-Service (DAAS) products ranging from enterprise-focused offerings to more
@@ -110,7 +121,7 @@
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h3>Product Offering</h3>
+				<h3 class="icon-heading"><Product size={24} aria-hidden="true" />Product Offering</h3>
 				<p>
 					At the moment, we’re still in the customer discovery phase. Our current concept of an MVP
 					is subject to change as we continue learning more about the problems about users face.
@@ -138,7 +149,7 @@
 	<section>
 		<h2 class="case-study__section-title">UI/UX Design</h2>
 		<div class="case-study__row">
-			<h3>Empathy Interviews</h3>
+			<h3 class="icon-heading"><Chat size={24} aria-hidden="true" />Empathy Interviews</h3>
 			<p>
 				Being the only UX Designer on the team, it was my responsibility to establish a <b
 					>user-centric approach</b
@@ -181,7 +192,7 @@
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h3>User Personas</h3>
+				<h3 class="icon-heading"><UserMultiple size={24} aria-hidden="true" />User Personas</h3>
 				<p>
 					These are the first personas that were made from the data we gathered. Of course, as we
 					are constantly conducting more interviews and revising our work, updates will be made when
@@ -207,7 +218,7 @@
 	<!-- empathy maps -->
 	<section>
 		<div class="case-study__row">
-			<h3>Empathy Maps</h3>
+			<h3 class="icon-heading"><Favorite size={24} aria-hidden="true" />Empathy Maps</h3>
 			<p>
 				In order to gain a deeper understanding with our users and really connect with them, I
 				created empathy maps. It was an effective way to, for lack of a better word, create empathy
@@ -240,7 +251,7 @@
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h3>User Flow and Prototypes</h3>
+				<h3 class="icon-heading"><Flow size={24} aria-hidden="true" />User Flow and Prototypes</h3>
 				<p>
 					Mapping out the user flow helped get an idea of how the website would actually function
 					and what screens were needed for the prototype. This is a simplified example of how the
@@ -286,7 +297,7 @@
 	<section>
 		<h2 class="case-study__section-title">Development</h2>
 		<div class="case-study__row">
-			<h3>MVP</h3>
+			<h3 class="icon-heading"><Rocket size={24} aria-hidden="true" />MVP</h3>
 			<p>
 				There are two main components to our product: the website and the remote servers. To get a
 				working MVP going, we need to allow access to a remote desktop session directly through our
@@ -306,7 +317,7 @@
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h3>Future Improvements</h3>
+				<h3 class="icon-heading"><Growth size={24} aria-hidden="true" />Future Improvements</h3>
 				<p>While testing our MVP, there were several roadblocks that we kept facing:</p>
 				<ul>
 					<li>
