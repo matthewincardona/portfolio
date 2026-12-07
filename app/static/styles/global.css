@@ -10,6 +10,11 @@ ROOT COLORS
 	--cta-color: #e40066;
 	--heading-in-card-color: #3a3a3c;
 
+	/* brand gradient, sampled from the gradient text (text-mask-des.webp) */
+	--brand-purple: #9701de;
+	--brand-magenta: #ed10bd;
+	--brand-gradient: linear-gradient(90deg, var(--brand-purple), var(--brand-magenta) 55%, var(--cta-color));
+
 	/* type scale (major third) */
 	--font-display: 3.815rem; /* 61.04px */
 	--font-h1: 3.052rem; /* 48.83px */
@@ -567,4 +572,198 @@ video {
 .constrained-img--horizontal img {
 	max-width: 200%;
 	padding-bottom: 0;
+}
+
+
+/* ================
+VISUAL ACCENTS
+=================*/
+
+::selection {
+	background-color: rgba(228, 0, 102, 0.18);
+}
+
+/* case study backdrop: brand-tinted glow at the top, faint dot grid throughout */
+.case-study {
+	background-color: #f4f4f5;
+	background-image:
+		radial-gradient(55% 520px at 50% 0%, rgba(151, 1, 222, 0.1), transparent 70%),
+		radial-gradient(35% 420px at 88% 120px, rgba(228, 0, 102, 0.08), transparent 70%),
+		radial-gradient(35% 420px at 10% 260px, rgba(58, 137, 182, 0.07), transparent 70%),
+		radial-gradient(rgba(16, 16, 16, 0.07) 1px, transparent 1px);
+	background-size:
+		auto,
+		auto,
+		auto,
+		22px 22px;
+	background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* "Case Study" label above the title becomes a small pink pill */
+.case-study .case-study__title > p:first-child {
+	display: inline-block;
+	padding: 4px 14px;
+	margin-bottom: 14px;
+	border-radius: 999px;
+	background-color: rgba(228, 0, 102, 0.08);
+	border: 1px solid rgba(228, 0, 102, 0.2);
+	color: var(--cta-color);
+	font-size: var(--font-small);
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* glow behind the laptop mockup */
+.case-study__title .laptop {
+	isolation: isolate;
+}
+
+.case-study__title .laptop::before {
+	content: '';
+	position: absolute;
+	inset: 4% -8% -10%;
+	z-index: -1;
+	background: radial-gradient(closest-side, rgba(151, 1, 222, 0.3), rgba(228, 0, 102, 0.16) 60%, transparent);
+	filter: blur(48px);
+}
+
+/* section titles get a short gradient bar underneath */
+.case-study__section-title,
+.section-heading {
+	padding-bottom: 12px;
+	background-image: var(--brand-gradient);
+	background-size: 56px 4px;
+	background-position: left bottom;
+	background-repeat: no-repeat;
+}
+
+/* the side card next to Overview (Tools & Roles / Keywords) gets a light brand tint */
+.case-study__container > div:nth-child(2) {
+	background-image: linear-gradient(160deg, rgba(151, 1, 222, 0.06), rgba(228, 0, 102, 0.05) 60%, transparent);
+}
+
+/* pink bullets in case study lists */
+.case-study li::marker {
+	color: var(--cta-color);
+}
+
+/* cards lift on hover and show a gradient edge along the top */
+.card,
+.case-study__container > div,
+.case-study__row,
+.extra-projects__card,
+.project-card {
+	position: relative;
+	transition:
+		opacity 0.6s ease-out,
+		transform 0.6s ease-out,
+		translate 0.25s ease-out,
+		box-shadow 0.25s ease-out;
+}
+
+:is(.card, .case-study__container > div, .case-study__row, .project-card)::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	border-radius: 12px 12px 0 0;
+	background: var(--brand-gradient);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.35s ease-out;
+	pointer-events: none;
+}
+
+@media (hover: hover) {
+	:is(.card, .case-study__container > div, .case-study__row, .extra-projects__card, .project-card):hover {
+		translate: 0 -3px;
+	}
+
+	:is(.card, .case-study__container > div, .case-study__row, .project-card):hover {
+		box-shadow:
+			rgba(0, 0, 0, 0.04) 0px 1px 2px,
+			rgba(151, 1, 222, 0.12) 0px 14px 32px -8px;
+	}
+
+	:is(.card, .case-study__container > div, .case-study__row, .project-card):hover::before {
+		transform: scaleX(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.case-study__container > div,
+	.case-study__row,
+	.extra-projects__card,
+	.project-card {
+		translate: none !important;
+	}
+}
+
+.project-card::before {
+	border-radius: 16px 16px 0 0;
+}
+
+/* ================
+CASE STUDY READING RHYTHM
+breaks long text up: shorter lines, lead paragraphs, highlighted key phrases, divided subsections
+=================*/
+
+/* comfortable line length and spacing for body copy */
+.case-study :is(.card, .case-study__row, .case-study__container > div) > :is(p, ul, ol) {
+	max-width: 70ch;
+	line-height: 1.7;
+	color: #2b2b2e;
+}
+
+.case-study :is(.card, .case-study__row, .case-study__container > div) > p {
+	margin-bottom: 1.1em;
+}
+
+/* first paragraph after a heading reads as a lead-in */
+.case-study :is(.card, .case-study__row, .case-study__container > div) > :is(h2, h3, h4) + p {
+	font-size: var(--font-h6);
+	line-height: 1.65;
+	color: var(--body-color);
+	font-weight: 500;
+}
+
+/* bold phrases get a soft brand highlighter so key points stand out when skimming */
+.case-study :is(p, li) :is(b, strong) {
+	color: var(--body-color);
+	background-image: linear-gradient(transparent 58%, rgba(237, 16, 189, 0.16) 58%);
+	padding: 0 2px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* no highlighter inside quote cards and pills, where bold is a label */
+.case-study :is(.interview__card, .pill-list) :is(b, strong) {
+	background-image: none;
+	padding: 0;
+}
+
+/* list items get room between them */
+.case-study :is(.card, .case-study__row, .case-study__container > div) > :is(ul, ol) > li {
+	margin-bottom: 0.5em;
+	padding-left: 0.25em;
+}
+
+.case-study :is(.card, .case-study__row) li > :is(ul, ol) {
+	margin-top: 0.5em;
+	margin-bottom: 0.25em;
+}
+
+/* a subheading partway through a card starts a new block, with a divider above it */
+.case-study :is(.card, .case-study__row) > :is(h3, h4):not(:first-child) {
+	margin-top: 2em;
+	padding-top: 1.5em;
+	border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+/* images and media inside text get breathing room */
+.case-study :is(.card, .case-study__row) > :is(.case-study__flex, .constrained-img, iframe, video) {
+	margin-top: 1.5em;
+	margin-bottom: 1.5em;
 }

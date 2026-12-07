@@ -5,7 +5,7 @@
 	import ListChecked from 'carbon-icons-svelte/lib/ListChecked.svelte';
 	import Microphone from 'carbon-icons-svelte/lib/Microphone.svelte';
 	import Zoom from 'svelte-medium-image-zoom';
-  	import 'svelte-medium-image-zoom/dist/styles.css';
+	import 'svelte-medium-image-zoom/dist/styles.css';
 	import userPersona1 from '$lib/assets/mission threads/persona1.webp';
 	import userPersona2 from '$lib/assets/mission threads/persona2.webp';
 </script>
@@ -21,7 +21,11 @@
 			<div class="case-study__title">
 				<p>Case Study</p>
 				<h1>Mission Threads</h1>
-				<LaptopMockup src={mockupScreen} position="top left" alt="Mission Threads search results page, with filters on the left and document results with summaries and points of contact" />
+				<LaptopMockup
+					src={mockupScreen}
+					position="top left"
+					alt="Mission Threads search results page, with filters on the left and document results with summaries and points of contact"
+				/>
 			</div>
 			<div class="case-study__container">
 				<div>
@@ -75,8 +79,8 @@
 			<div class="case-study__row">
 				<h3 class="icon-heading"><Microphone size={24} aria-hidden="true" />User Interviews</h3>
 				<p>
-					We conducted user interviews to understand how employees interacted with the current system
-					and what improvements they needed. Key pain points included:
+					We conducted user interviews to understand how employees interacted with the current
+					system and what improvements they needed. Key pain points included:
 				</p>
 
 				<div class="interview__card-grid" style="margin-top: 40px">
@@ -112,8 +116,8 @@
 			<div class="card">
 				<h3 class="icon-heading"><Idea size={24} aria-hidden="true" />Key Insights</h3>
 				<p>
-					We conducted user interviews with employees at Peraton to gather insights on their experiences
-					with the existing knowledge base. The feedback highlighted several key issues:
+					We conducted user interviews with employees at Peraton to gather insights on their
+					experiences with the existing knowledge base. The feedback highlighted several key issues:
 				</p>
 				<ul>
 					<li>
@@ -125,14 +129,16 @@
 						underutilized.
 					</li>
 					<li>
-						Information was often siloed, making it hard to get a comprehensive view of the company's
-						knowledge.
+						Information was often siloed, making it hard to get a comprehensive view of the
+						company's knowledge.
 					</li>
 					<li>
-						It was difficult to quickly identify relevant documents from search results and then pull
-						out relevant info from them.
+						It was difficult to quickly identify relevant documents from search results and then
+						pull out relevant info from them.
 					</li>
-					<li>There was a need for a more user-friendly interface and better search functionality.</li>
+					<li>
+						There was a need for a more user-friendly interface and better search functionality.
+					</li>
 				</ul>
 			</div>
 		</div>
@@ -141,12 +147,22 @@
 	<!-- requirements brainstorming -->
 	<section>
 		<div class="card">
-			<h3 class="icon-heading"><ListChecked size={24} aria-hidden="true" />Requirements Brainstorming</h3>
+			<h3 class="icon-heading">
+				<ListChecked size={24} aria-hidden="true" />Requirements Brainstorming
+			</h3>
 			<p>
 				We took the information we gathered from our interviews and conversations with stakeholders
 				and started to brainstorm requirements for the new system.
 			</p>
-	<iframe title="Requirements brainstorming" style="border: 1px solid rgba(0, 0, 0, 0.1);" max-width="1000px" width="100%" height="700" src="https://embed.figma.com/board/Wd2gCx7QmdTaD8RgBGOzhT/Mission-Thread-%7C-User-Interview-Data---Requirements--Public-?node-id=0-1&embed-host=share" allowfullscreen></iframe>
+			<iframe
+				title="Requirements brainstorming"
+				style="border: 1px solid rgba(0, 0, 0, 0.1);"
+				max-width="1000px"
+				width="100%"
+				height="700"
+				src="https://embed.figma.com/board/Wd2gCx7QmdTaD8RgBGOzhT/Mission-Thread-%7C-User-Interview-Data---Requirements--Public-?node-id=0-1&embed-host=share"
+				allowfullscreen
+			></iframe>
 		</div>
 	</section>
 
@@ -154,13 +170,25 @@
 	<section>
 		<h2 class="case-study__section-title">Personas & Features</h2>
 		<div class="card">
-			<p>Based on the information gathered from our interviews, we created the following personas.</p>
+			<p>
+				Based on the information gathered from our interviews, we created the following personas.
+			</p>
 			<div class="case-study__flex">
 				<Zoom>
-					<img class="case-study__img case-study__img--small" src={userPersona1} alt="" loading="lazy" />
+					<img
+						class="case-study__img case-study__img--small"
+						src={userPersona1}
+						alt=""
+						loading="lazy"
+					/>
 				</Zoom>
 				<Zoom>
-					<img class="case-study__img case-study__img--small" src={userPersona2} alt="" loading="lazy" />
+					<img
+						class="case-study__img case-study__img--small"
+						src={userPersona2}
+						alt=""
+						loading="lazy"
+					/>
 				</Zoom>
 			</div>
 
@@ -229,13 +257,14 @@
 				width="100%"
 				height="700"
 				src="https://embed.figma.com/proto/5bpS9Ho7KMtn21RFviLHa1/Mission-Thread-%7C-Prototypes--Public-?page-id=0%3A1&node-id=809-2329&viewport=-3909%2C36%2C0.37&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=809%3A2329&embed-host=share"
-				allowfullscreen></iframe>
+				allowfullscreen
+			></iframe>
 
 			<p>
 				We also explored AI-enabled ideas to see what a far-future version of the system could look
-				like. We modeled it after ChatGPT's UI and AI search result UIs from browsers like Brave. This
-				kind of system would sit next to the new proposed UI as a separate feature and would allow
-				users to quickly search for specific points of interest across multiple documents.
+				like. We modeled it after ChatGPT's UI and AI search result UIs from browsers like Brave.
+				This kind of system would sit next to the new proposed UI as a separate feature and would
+				allow users to quickly search for specific points of interest across multiple documents.
 			</p>
 
 			<iframe
@@ -245,7 +274,8 @@
 				width="100%"
 				height="700"
 				src="https://embed.figma.com/proto/5bpS9Ho7KMtn21RFviLHa1/Mission-Thread-%7C-Prototypes--Public-?page-id=1%3A3&node-id=299-9360&viewport=-2235%2C82%2C0.14&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=299%3A9360&embed-host=share"
-				allowfullscreen></iframe>
+				allowfullscreen
+			></iframe>
 		</div>
 	</section>
 
@@ -312,7 +342,8 @@
 		text-align: left;
 		padding: 24px 28px;
 		max-width: 500px;
-		box-shadow: inset 0px 0px 30px -10px rgba(255, 255, 255, 0.249),
+		box-shadow:
+			inset 0px 0px 30px -10px rgba(255, 255, 255, 0.249),
 			inset 0px -10px 20px 0px rgba(50, 1, 130, 0.249);
 	}
 
@@ -323,7 +354,7 @@
 	/* feature list as pills: plain items are pills, items with sub-items become labelled groups */
 	.pill-list {
 		list-style: none;
-		padding: 0;
+		padding: 12px;
 		margin: 16px 0 0;
 		display: flex;
 		flex-wrap: wrap;

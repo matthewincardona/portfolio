@@ -48,88 +48,96 @@
 	<div class="projects">
 		<div class="project-container" id="projects">
 			<!-- Project One -->
-			<div class="project-container__left-panel">
-				<h2>Mission Threads</h2>
-				<ul class="tag-container">
-					<li class="project-tag"><span>UX Researcher</span></li>
-					<li class="project-tag"><span>UI Designer</span></li>
-				</ul>
-				<p class="project__descr">
-					Explore my work on Mission Threads, a redesign of a legacy knowledge management system
-					that empowers contract proposal writers to do their best work in the least amount of time.
-				</p>
-				<a class="project__btn" href="/mission-threads">
-					Open Project
-					<ArrowRight size="20px" style="fill: var(--body-color)" />
-				</a>
-			</div>
-			<div class="project-container__right-panel">
-				<img class="project__img" src={missionThreads} alt="Mission Threads project preview" />
-			</div>
+			<article class="project-card">
+				<div class="project-container__left-panel">
+					<h2>Mission Threads</h2>
+					<ul class="tag-container">
+						<li class="project-tag"><span>UX Researcher</span></li>
+						<li class="project-tag"><span>UI Designer</span></li>
+					</ul>
+					<p class="project__descr">
+						Explore my work on Mission Threads, a redesign of a legacy knowledge management system
+						that empowers contract proposal writers to do their best work in the least amount of time.
+					</p>
+					<a class="project__btn" href="/mission-threads">
+						Open Project
+						<ArrowRight size="20px" style="fill: var(--body-color)" />
+					</a>
+				</div>
+				<div class="project-container__right-panel">
+					<img class="project__img" src={missionThreads} alt="Mission Threads project preview" />
+				</div>
+			</article>
 
 			<!-- Project Two -->
-			<div class="project-container__left-panel">
-				<h2>Freelance Web Design</h2>
-				<ul class="tag-container">
-					<li class="project-tag"><span>Founder</span></li>
-					<li class="project-tag"><span>Web Designer</span></li>
-				</ul>
-				<p class="project__descr">
-					Explore projects from my freelance web design business, DouxDolci Web Design, where I work
-					one-on-one with a variety of clients to improve their online presence.
-				</p>
-				<a class="project__btn" href="/web-design">
-					Open Project
-					<ArrowRight size="20px" style="fill: var(--body-color)" />
-				</a>
-			</div>
-			<div class="project-container__right-panel">
-				<img class="project__img" src={douxDolci2} alt="Web design project preview" />
-			</div>
+			<article class="project-card">
+				<div class="project-container__left-panel">
+					<h2>Freelance Web Design</h2>
+					<ul class="tag-container">
+						<li class="project-tag"><span>Founder</span></li>
+						<li class="project-tag"><span>Web Designer</span></li>
+					</ul>
+					<p class="project__descr">
+						Explore projects from my freelance web design business, DouxDolci Web Design, where I work
+						one-on-one with a variety of clients to improve their online presence.
+					</p>
+					<a class="project__btn" href="/web-design">
+						Open Project
+						<ArrowRight size="20px" style="fill: var(--body-color)" />
+					</a>
+				</div>
+				<div class="project-container__right-panel">
+					<img class="project__img" src={douxDolci2} alt="Web design project preview" />
+				</div>
+			</article>
 
 			<!-- Project Three -->
-			<div class="project-container__left-panel">
-				<h2>iSchool Peer Feedback Tool</h2>
-				<ul class="tag-container">
-					<li class="project-tag"><span>Project Manager</span></li>
-				</ul>
-				<p class="project__descr">
-					See the results of my senior dev project at RIT, creating a tool that automates and
-					streamlines the peer review process for academic courses and faculty evaluations at the
-					iSchool.
-				</p>
-				<a class="project__btn" href="/ischool-peer-feedback-tool">
-					Open Project
-					<ArrowRight size="20px" style="fill: var(--body-color)" />
-				</a>
-			</div>
-			<div class="project-container__right-panel">
-				<img
-					class="project__img"
-					src={ISTEPeerFeedbackTool}
-					alt="iSchool peer feedback tool project preview"
-				/>
-			</div>
+			<article class="project-card">
+				<div class="project-container__left-panel">
+					<h2>iSchool Peer Feedback Tool</h2>
+					<ul class="tag-container">
+						<li class="project-tag"><span>Project Manager</span></li>
+					</ul>
+					<p class="project__descr">
+						See the results of my senior dev project at RIT, creating a tool that automates and
+						streamlines the peer review process for academic courses and faculty evaluations at the
+						iSchool.
+					</p>
+					<a class="project__btn" href="/ischool-peer-feedback-tool">
+						Open Project
+						<ArrowRight size="20px" style="fill: var(--body-color)" />
+					</a>
+				</div>
+				<div class="project-container__right-panel">
+					<img
+						class="project__img"
+						src={ISTEPeerFeedbackTool}
+						alt="iSchool peer feedback tool project preview"
+					/>
+				</div>
+			</article>
 
 			<!-- Project Four -->
-			<div class="project-container__left-panel">
-				<h2>Second Desk</h2>
-				<ul class="tag-container">
-					<li class="project-tag"><span>Co-Founder</span></li>
-					<li class="project-tag"><span>UX Engineer</span></li>
-				</ul>
-				<p class="project__descr">
-					Dive into my work on Second Desk, a Desktop-As-A-Service product that enables non-Windows
-					users to stream Windows programs directly through their browser.
-				</p>
-				<a class="project__btn" href="/second-desk">
-					Open Project
-					<ArrowRight size="20px" style="fill: var(--body-color)" />
-				</a>
-			</div>
-			<div class="project-container__right-panel">
-				<img class="project__img" src={secondDesk} alt="Second Desk project preview" />
-			</div>
+			<article class="project-card">
+				<div class="project-container__left-panel">
+					<h2>Second Desk</h2>
+					<ul class="tag-container">
+						<li class="project-tag"><span>Co-Founder</span></li>
+						<li class="project-tag"><span>UX Engineer</span></li>
+					</ul>
+					<p class="project__descr">
+						Dive into my work on Second Desk, a Desktop-As-A-Service product that enables non-Windows
+						users to stream Windows programs directly through their browser.
+					</p>
+					<a class="project__btn" href="/second-desk">
+						Open Project
+						<ArrowRight size="20px" style="fill: var(--body-color)" />
+					</a>
+				</div>
+				<div class="project-container__right-panel">
+					<img class="project__img" src={secondDesk} alt="Second Desk project preview" />
+				</div>
+			</article>
 		</div>
 
 		<!-- Extra Projects -->
@@ -147,7 +155,7 @@
 			<div style="display: flex; gap: .5em">
 				<Code size="32px" style="fill: #101010; padding-top: 6px" />
 
-				<h2 style="text-align: left;">More Projects</h2>
+				<h2 class="section-heading" style="text-align: left;">More Projects</h2>
 			</div>
 			<p>A collection of interesting projects that I've made over the years.</p>
 			<p style="text-align: left; margin-bottom: 40px">
@@ -318,6 +326,19 @@
 		box-shadow: inset 0px 0px 30px -10px rgba(31, 25, 25, 0.249);
 		overflow: hidden;
 		width: 100%;
+		/* same brand glow + dot grid as the case study pages */
+		background-color: #f4f4f5;
+		background-image:
+			radial-gradient(45% 420px at 20% 30%, rgba(151, 1, 222, 0.1), transparent 70%),
+			radial-gradient(35% 380px at 80% 70%, rgba(228, 0, 102, 0.08), transparent 70%),
+			radial-gradient(30% 320px at 55% 0%, rgba(58, 137, 182, 0.07), transparent 70%),
+			radial-gradient(rgba(16, 16, 16, 0.07) 1px, transparent 1px);
+		background-size:
+			auto,
+			auto,
+			auto,
+			22px 22px;
+		background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 	}
 
 	.hero {
@@ -358,6 +379,12 @@
 		left: 8vw;
 		width: 100vw;
 		height: 80dvh;
+		/* the video has a white background: multiply lets the hero backdrop show through it */
+		mix-blend-mode: multiply;
+	}
+
+	.projects {
+		background-color: #f4f4f5;
 	}
 
 	h1 {
@@ -503,37 +530,58 @@ PROJECTS
 
 	/* Create a two column layout */
 	.project-container {
-		max-width: 1600px;
+		max-width: 1400px;
 		margin: auto;
-		display: grid;
-		justify-content: space-between;
-		align-items: center;
-		grid-template-columns: 0.8fr 1fr;
-		grid-template-rows: auto;
+		display: flex;
+		flex-direction: column;
 		padding: 10dvh 5% 10dvh 5%;
+		gap: 32px;
+	}
+
+	/* one featured project: text on the left, preview on a tinted panel on the right */
+	.project-card {
+		display: grid;
+		grid-template-columns: 0.8fr 1fr;
+		align-items: center;
 		column-gap: 3em;
-		row-gap: 4em;
+		row-gap: 1.5em;
+		padding: clamp(24px, 3vw, 40px);
+		background-color: #ffffff;
+		border: 1px solid rgba(0, 0, 0, 0.07);
+		border-radius: 16px;
+		box-shadow:
+			rgba(0, 0, 0, 0.04) 0px 1px 2px,
+			rgba(0, 0, 0, 0.06) 0px 6px 20px -4px;
+	}
+
+	.project-container__right-panel {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: clamp(16px, 3vw, 40px);
+		border-radius: 12px;
+		background-color: #f8f5fb;
+		background-image:
+			radial-gradient(70% 90% at 20% 10%, rgba(151, 1, 222, 0.12), transparent 70%),
+			radial-gradient(70% 90% at 90% 100%, rgba(228, 0, 102, 0.1), transparent 70%);
 	}
 
 	.project__img {
-		width: 70%;
+		width: 100%;
 		height: auto;
-		max-width: 600px;
+		max-width: 560px;
+		transition: transform 0.4s ease-out;
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.project-card:hover .project__img {
+			transform: scale(1.03);
+		}
 	}
 
 	@media (max-width: 768px) {
 		.project-container {
-			row-gap: 1.5em;
-		}
-
-		.project-container__right-panel {
-			margin-bottom: 20px;
-		}
-
-		.project__img {
-			width: 100%;
-			height: auto;
-			max-width: 1000px;
+			gap: 20px;
 		}
 	}
 
@@ -558,7 +606,8 @@ PROJECTS
 		bottom: 0;
 		border-radius: 50px;
 		padding: 2px; /* Adjust the thickness of the border */
-		background: linear-gradient(90deg, #b444d0 0%, #58334a 100%);
+		background: var(--brand-gradient);
+		background-size: 200% 100%;
 		mask:
 			linear-gradient(#fff 0 0) content-box,
 			linear-gradient(#fff 0 0);
@@ -594,26 +643,34 @@ PROJECTS
 		padding: 0;
 		margin-top: 10px;
 		margin-bottom: 10px;
-		gap: 2em;
+		flex-wrap: wrap;
+		gap: 10px;
 	}
 
-	/* Styles tags for projects and places bullet points inside of the background */
+	/* role tags as pink pills */
 	.project-tag {
 		list-style: none;
-		padding: 10px 24px 10px 20px;
-		background-color: rgba(114, 114, 114, 0.1);
-		margin-bottom: 20px;
+		padding: 6px 14px;
+		border-radius: 999px;
+		background-color: rgba(228, 0, 102, 0.08);
+		border: 1px solid rgba(228, 0, 102, 0.22);
+		color: var(--cta-color);
+		margin-bottom: 14px;
 		user-select: none;
-		font-size: clamp(1rem, 2.5vw, 1rem);
-		letter-spacing: 4%;
+		font-size: var(--font-small);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 		line-height: 140%;
 		font-weight: bold;
 	}
 
 	/* Break this into two rows on smaller devices */
 	@media screen and (max-width: 1000px) {
-		.project-container {
+		.project-card {
 			grid-template-columns: 1fr;
+		}
+
+		.project-container {
 			padding-top: 100px;
 		}
 	}
