@@ -662,16 +662,24 @@ VISUAL ACCENTS
 		box-shadow 0.25s ease-out;
 }
 
+/* hover edge: a gradient outline that follows the card's rounded corners */
 :is(.card, .case-study__container > div, .case-study__row, .project-card)::before {
 	content: '';
 	position: absolute;
-	inset: 0 0 auto;
-	height: 3px;
-	border-radius: 12px 12px 0 0;
+	inset: -1px;
+	border-radius: inherit;
+	padding: 2px;
 	background: var(--brand-gradient);
-	transform: scaleX(0);
-	transform-origin: left;
-	transition: transform 0.35s ease-out;
+	/* keep only the 2px ring: the full box minus its content box */
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box exclude,
+		linear-gradient(#000 0 0);
+	opacity: 0;
+	transition: opacity 0.3s ease-out;
 	pointer-events: none;
 }
 
@@ -687,7 +695,7 @@ VISUAL ACCENTS
 	}
 
 	:is(.card, .case-study__container > div, .case-study__row, .project-card):hover::before {
-		transform: scaleX(1);
+		opacity: 1;
 	}
 }
 
@@ -699,10 +707,6 @@ VISUAL ACCENTS
 	.project-card {
 		translate: none !important;
 	}
-}
-
-.project-card::before {
-	border-radius: 16px 16px 0 0;
 }
 
 /* ================

@@ -12,6 +12,80 @@
 	import DocumentVideo from 'carbon-icons-svelte/lib/DocumentVideo.svelte';
 	import Link from 'carbon-icons-svelte/lib/Link.svelte';
 	import Code from 'carbon-icons-svelte/lib/Code.svelte';
+	import ArrowLeft from 'carbon-icons-svelte/lib/ArrowLeft.svelte';
+
+	// featured projects carousel: the active project sits in the middle, its neighbours to each side
+	const projects = [
+		{
+			title: 'Mission Threads',
+			tags: ['UX Researcher', 'UI Designer'],
+			description:
+				'Explore my work on Mission Threads, a redesign of a legacy knowledge management system that empowers contract proposal writers to do their best work in the least amount of time.',
+			href: '/mission-threads',
+			img: missionThreads,
+			alt: 'Mission Threads project preview'
+		},
+		{
+			title: 'SBC4E Hub',
+			tags: ['UI Designer', 'Design Systems'],
+			description:
+				'See how I redesigned the SBC4E Hub, turning a static library of social and behavior change materials into a platform for finding, contributing, curating and planning.',
+			href: '/sbc4e-hub',
+			img: sbc4eHub,
+			alt: 'SBC4E Hub project preview'
+		},
+		{
+			title: 'Freelance Web Design',
+			tags: ['Founder', 'Web Designer'],
+			description:
+				'Explore projects from my freelance web design business, DouxDolci Web Design, where I work one-on-one with a variety of clients to improve their online presence.',
+			href: '/web-design',
+			img: douxDolci2,
+			alt: 'Web design project preview'
+		}
+		// to feature more, add entries here, e.g.:
+		// {
+		// 	title: 'iSchool Peer Feedback Tool',
+		// 	tags: ['Project Manager'],
+		// 	description:
+		// 		'See the results of my senior dev project at RIT, creating a tool that automates and streamlines the peer review process for academic courses and faculty evaluations at the iSchool.',
+		// 	href: '/ischool-peer-feedback-tool',
+		// 	img: ISTEPeerFeedbackTool,
+		// 	alt: 'iSchool peer feedback tool project preview'
+		// },
+		// {
+		// 	title: 'Second Desk',
+		// 	tags: ['Co-Founder', 'UX Engineer'],
+		// 	description:
+		// 		'Dive into my work on Second Desk, a Desktop-As-A-Service product that enables non-Windows users to stream Windows programs directly through their browser.',
+		// 	href: '/second-desk',
+		// 	img: secondDesk,
+		// 	alt: 'Second Desk project preview'
+		// }
+	];
+
+	// start with the middle project in the centre
+	let active = Math.floor((projects.length - 1) / 2);
+
+	// position of project i relative to the active one, wrapping around: -1 = left, 0 = centre, 1 = right
+	function offsetOf(i, active) {
+		const n = projects.length;
+		let d = (((i - active) % n) + n) % n;
+		if (d > n / 2) d -= n;
+		return d;
+	}
+
+	function show(i) {
+		active = ((i % projects.length) + projects.length) % projects.length;
+	}
+
+	// clicking anywhere on a side card (its button included) brings it to the centre instead of opening it
+	function onCardClick(event, i) {
+		if (i === active) return;
+		event.preventDefault();
+		event.stopPropagation();
+		show(i);
+	}
 </script>
 
 <svelte:head>
@@ -47,122 +121,57 @@
 	</div>
 	<!-- Projects area -->
 	<div class="projects">
-		<div class="project-container" id="projects">
-			<!-- Project One -->
-			<article class="project-card">
-				<div class="project-container__left-panel">
-					<h2>Mission Threads</h2>
-					<ul class="tag-container">
-						<li class="project-tag"><span>UX Researcher</span></li>
-						<li class="project-tag"><span>UI Designer</span></li>
-					</ul>
-					<p class="project__descr">
-						Explore my work on Mission Threads, a redesign of a legacy knowledge management system
-						that empowers contract proposal writers to do their best work in the least amount of
-						time.
-					</p>
-					<a class="project__btn" href="/mission-threads">
-						Open Project
-						<ArrowRight size="20px" style="fill: var(--body-color)" />
-					</a>
+		<section class="project-slider" id="projects" aria-label="Featured projects">
+			<div class="project-container">
+				{#each projects as project, i (project.href)}
+					{@const offset = offsetOf(i, active)}
+					<article
+						class="project-card"
+						class:project-card--active={offset === 0}
+						class:project-card--hidden={Math.abs(offset) > 1}
+						style:--offset={Math.max(-2, Math.min(2, offset))}
+						aria-hidden={Math.abs(offset) > 1 ? 'true' : undefined}
+						on:click|capture={(e) => onCardClick(e, i)}
+					>
+						<div class="project-container__left-panel">
+							<h2>{project.title}</h2>
+							<ul class="tag-container">
+								{#each project.tags as tag}
+									<li class="project-tag"><span>{tag}</span></li>
+								{/each}
+							</ul>
+							<p class="project__descr">{project.description}</p>
+							<a
+								class="project__btn"
+								href={project.href}
+								tabindex={Math.abs(offset) > 1 ? -1 : undefined}
+								aria-label={offset === 0 ? undefined : `Show ${project.title}`}
+							>
+								Open Project
+								<ArrowRight size="20px" style="fill: var(--body-color)" />
+							</a>
+						</div>
+						<div class="project-container__right-panel">
+							<img class="project__img" src={project.img} alt={project.alt} />
+						</div>
+					</article>
+				{/each}
+			</div>
+			{#if projects.length > 1}
+				<div class="project-slider__controls">
+					<button
+						class="project-slider__arrow"
+						aria-label="Previous project"
+						on:click={() => show(active - 1)}><ArrowLeft size={20} aria-hidden="true" /></button
+					>
+					<button
+						class="project-slider__arrow"
+						aria-label="Next project"
+						on:click={() => show(active + 1)}><ArrowRight size={20} aria-hidden="true" /></button
+					>
 				</div>
-				<div class="project-container__right-panel">
-					<img class="project__img" src={missionThreads} alt="Mission Threads project preview" />
-				</div>
-			</article>
-
-			<!-- SBC4E Hub -->
-			<article class="project-card">
-				<div class="project-container__left-panel">
-					<h2>SBC4E Hub</h2>
-					<ul class="tag-container">
-						<li class="project-tag"><span>UI Designer</span></li>
-						<li class="project-tag"><span>Design Systems</span></li>
-					</ul>
-					<p class="project__descr">
-						See how I redesigned the SBC4E Hub, turning a static library of social and behavior
-						change materials into a platform for finding, contributing, curating and planning.
-					</p>
-					<a class="project__btn" href="/sbc4e-hub">
-						Open Project
-						<ArrowRight size="20px" style="fill: var(--body-color)" />
-					</a>
-				</div>
-				<div class="project-container__right-panel">
-					<img class="project__img" src={sbc4eHub} alt="SBC4E Hub project preview" />
-				</div>
-			</article>
-
-			<!-- Project Two -->
-			<article class="project-card">
-				<div class="project-container__left-panel">
-					<h2>Freelance Web Design</h2>
-					<ul class="tag-container">
-						<li class="project-tag"><span>Founder</span></li>
-						<li class="project-tag"><span>Web Designer</span></li>
-					</ul>
-					<p class="project__descr">
-						Explore projects from my freelance web design business, DouxDolci Web Design, where I
-						work one-on-one with a variety of clients to improve their online presence.
-					</p>
-					<a class="project__btn" href="/web-design">
-						Open Project
-						<ArrowRight size="20px" style="fill: var(--body-color)" />
-					</a>
-				</div>
-				<div class="project-container__right-panel">
-					<img class="project__img" src={douxDolci2} alt="Web design project preview" />
-				</div>
-			</article>
-
-			<!-- Project Three -->
-			<!-- <article class="project-card">
-				<div class="project-container__left-panel">
-					<h2>iSchool Peer Feedback Tool</h2>
-					<ul class="tag-container">
-						<li class="project-tag"><span>Project Manager</span></li>
-					</ul>
-					<p class="project__descr">
-						See the results of my senior dev project at RIT, creating a tool that automates and
-						streamlines the peer review process for academic courses and faculty evaluations at the
-						iSchool.
-					</p>
-					<a class="project__btn" href="/ischool-peer-feedback-tool">
-						Open Project
-						<ArrowRight size="20px" style="fill: var(--body-color)" />
-					</a>
-				</div>
-				<div class="project-container__right-panel">
-					<img
-						class="project__img"
-						src={ISTEPeerFeedbackTool}
-						alt="iSchool peer feedback tool project preview"
-					/>
-				</div>
-			</article> -->
-
-			<!-- Project Four -->
-			<!-- <article class="project-card">
-				<div class="project-container__left-panel">
-					<h2>Second Desk</h2>
-					<ul class="tag-container">
-						<li class="project-tag"><span>Co-Founder</span></li>
-						<li class="project-tag"><span>UX Engineer</span></li>
-					</ul>
-					<p class="project__descr">
-						Dive into my work on Second Desk, a Desktop-As-A-Service product that enables non-Windows
-						users to stream Windows programs directly through their browser.
-					</p>
-					<a class="project__btn" href="/second-desk">
-						Open Project
-						<ArrowRight size="20px" style="fill: var(--body-color)" />
-					</a>
-				</div>
-				<div class="project-container__right-panel">
-					<img class="project__img" src={secondDesk} alt="Second Desk project preview" />
-				</div>
-			</article> -->
-		</div>
+			{/if}
+		</section>
 
 		<!-- Extra Projects -->
 		<!-- SVG for icon background color -->
@@ -314,10 +323,14 @@
 		justify-content: center;
 		position: relative;
 		height: 100vh;
-		max-height: 600px;
+		max-height: 760px;
+		min-height: 620px;
+		padding-bottom: var(--slider-overlap);
 		box-shadow: inset 0px 0px 30px -10px rgba(31, 25, 25, 0.249);
 		overflow: hidden;
 		width: 100%;
+		/* keep the hero video's z-index inside the hero so it can't cover the cards */
+		isolation: isolate;
 		/* same brand glow + dot grid as the case study pages */
 		background-color: #f4f4f5;
 		background-image:
@@ -375,8 +388,63 @@
 		mix-blend-mode: multiply;
 	}
 
+	:global(:root) {
+		/* how far the project cards rise into the hero */
+		--slider-overlap: 140px;
+	}
+
+	/* transparent where the cards overlap the hero, gray below it */
 	.projects {
-		background-color: #f4f4f5;
+		position: relative;
+		z-index: 2;
+		margin-top: calc(-1 * var(--slider-overlap));
+		background: linear-gradient(to bottom, transparent var(--slider-overlap), #f4f4f5 var(--slider-overlap));
+	}
+
+	.project-slider {
+		max-width: 1760px;
+		margin: 0 auto;
+		padding: 0 2.5%;
+	}
+
+	.project-slider__controls {
+		display: flex;
+		justify-content: flex-end;
+		gap: 10px;
+		margin-top: 4px;
+	}
+
+	.project-slider__arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 999px;
+		background-color: #ffffff;
+		border: 1px solid rgba(0, 0, 0, 0.1);
+		box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 12px -4px;
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease-out,
+			opacity 0.2s ease-out;
+	}
+
+	.project-slider__arrow :global(svg) {
+		fill: var(--body-color);
+	}
+
+	.project-slider__arrow:hover:not(:disabled) {
+		border-color: var(--cta-color);
+	}
+
+	.project-slider__arrow:hover:not(:disabled) :global(svg) {
+		fill: var(--cta-color);
+	}
+
+	.project-slider__arrow:disabled {
+		opacity: 0.35;
+		cursor: default;
 	}
 
 	h1 {
@@ -534,23 +602,58 @@ PROJECTS
 =================*/
 
 	/* Create a two column layout */
+	/* carousel: every card shares one centred grid cell and is shifted sideways by its --offset */
 	.project-container {
-		max-width: 1160px;
-		margin: auto;
-		display: flex;
-		flex-direction: column;
-		padding: 10dvh 5% 10dvh 5%;
-		gap: 32px;
+		--gap: 24px;
+		--card-width: calc((100% - 2 * var(--gap)) / 3);
+		--side-scale: 0.86;
+		display: grid;
+		grid-template-columns: minmax(0, var(--card-width));
+		justify-content: center;
+		/* room so the hover lift and shadows aren't clipped */
+		padding: 12px 0 28px;
+		margin-top: -12px;
 	}
 
-	/* one featured project: text on the left, preview on a tinted panel on the right */
+	@media (max-width: 1000px) {
+		.project-container {
+			--card-width: 58%;
+			--gap: 16px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.project-container {
+			--card-width: 80%;
+			--gap: 12px;
+		}
+	}
+
+	/* side cards peek in from the screen edges on small screens */
+	.project-slider {
+		overflow-x: clip;
+	}
+
+	/* a featured project: preview on top, text below */
 	.project-card {
-		display: grid;
-		grid-template-columns: 0.8fr 1fr;
-		align-items: center;
-		column-gap: 2.5em;
-		row-gap: 1.25em;
-		padding: clamp(20px, 2.5vw, 32px);
+		grid-area: 1 / 1;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		/* side cards: smaller and faded; scaled cards are pulled in so the gap still looks even */
+		transform: translateX(
+				calc(var(--offset) * (100% * (1 + var(--side-scale)) / 2 + var(--gap)))
+			)
+			scale(var(--side-scale));
+		opacity: 0.55;
+		z-index: 1;
+		cursor: pointer;
+		transition:
+			transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.5s ease-out,
+			translate 0.25s ease-out,
+			box-shadow 0.25s ease-out;
+		padding: 16px 16px 24px;
 		background-color: #ffffff;
 		border: 1px solid rgba(0, 0, 0, 0.07);
 		border-radius: 16px;
@@ -559,12 +662,54 @@ PROJECTS
 			rgba(0, 0, 0, 0.06) 0px 6px 20px -4px;
 	}
 
-	/* project titles one step down the type scale */
+	.project-card--active {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+		z-index: 2;
+		cursor: default;
+	}
+
+	.project-card:not(.project-card--active):hover {
+		opacity: 0.8;
+	}
+
+	/* cards beyond the immediate neighbours wait off to the side, invisible */
+	.project-card--hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-card {
+			transition: opacity 0.2s ease-out;
+		}
+	}
+
+	/* project titles: card-sized, one more step down the type scale */
 	.project-card h2 {
-		font-size: var(--font-h3);
+		font-size: var(--font-h4);
+		margin-bottom: 10px;
+	}
+
+	.project-container__left-panel {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: 0 8px;
+	}
+
+	.project__descr {
+		flex: 1;
+	}
+
+	.project__btn {
+		align-self: flex-start;
 	}
 
 	.project-container__right-panel {
+		order: -1;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -579,7 +724,8 @@ PROJECTS
 	.project__img {
 		width: 100%;
 		height: auto;
-		max-width: 480px;
+		max-height: 100%;
+		object-fit: contain;
 		transition: transform 0.4s ease-out;
 	}
 
@@ -590,8 +736,8 @@ PROJECTS
 	}
 
 	@media (max-width: 768px) {
-		.project-container {
-			gap: 20px;
+		.project-slider {
+			padding: 0 16px;
 		}
 	}
 
@@ -676,12 +822,8 @@ PROJECTS
 
 	/* Break this into two rows on smaller devices */
 	@media screen and (max-width: 1000px) {
-		.project-card {
-			grid-template-columns: 1fr;
-		}
-
-		.project-container {
-			padding-top: 100px;
+		:global(:root) {
+			--slider-overlap: 80px;
 		}
 	}
 </style>
