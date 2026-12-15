@@ -34,6 +34,8 @@
 	<!-- People I've Worked With -->
 	<h2 style="margin-top: 150px;">Some of The People & Orgs I've Worked With</h2>
 	<ul class="hero__people-ive-worked-with">
+		<li>PSEG Long Island</li>
+		<li>Foodie Card</li>
 		<li>mEducation Alliance</li>
 		<li>Smashing Magazine</li>
 		<li>Chiara Aliotta</li>

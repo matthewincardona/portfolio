@@ -58,7 +58,8 @@
 					</ul>
 					<p class="project__descr">
 						Explore my work on Mission Threads, a redesign of a legacy knowledge management system
-						that empowers contract proposal writers to do their best work in the least amount of time.
+						that empowers contract proposal writers to do their best work in the least amount of
+						time.
 					</p>
 					<a class="project__btn" href="/mission-threads">
 						Open Project
@@ -101,8 +102,8 @@
 						<li class="project-tag"><span>Web Designer</span></li>
 					</ul>
 					<p class="project__descr">
-						Explore projects from my freelance web design business, DouxDolci Web Design, where I work
-						one-on-one with a variety of clients to improve their online presence.
+						Explore projects from my freelance web design business, DouxDolci Web Design, where I
+						work one-on-one with a variety of clients to improve their online presence.
 					</p>
 					<a class="project__btn" href="/web-design">
 						Open Project
@@ -115,7 +116,7 @@
 			</article>
 
 			<!-- Project Three -->
-			<article class="project-card">
+			<!-- <article class="project-card">
 				<div class="project-container__left-panel">
 					<h2>iSchool Peer Feedback Tool</h2>
 					<ul class="tag-container">
@@ -138,10 +139,10 @@
 						alt="iSchool peer feedback tool project preview"
 					/>
 				</div>
-			</article>
+			</article> -->
 
 			<!-- Project Four -->
-			<article class="project-card">
+			<!-- <article class="project-card">
 				<div class="project-container__left-panel">
 					<h2>Second Desk</h2>
 					<ul class="tag-container">
@@ -160,7 +161,7 @@
 				<div class="project-container__right-panel">
 					<img class="project__img" src={secondDesk} alt="Second Desk project preview" />
 				</div>
-			</article>
+			</article> -->
 		</div>
 
 		<!-- Extra Projects -->
@@ -176,69 +177,66 @@
 
 		<div class="extra-projects__card-grid-wrapper">
 			<div style="display: flex; gap: .5em">
-				<Code size="32px" style="fill: #101010; padding-top: 6px" />
+				<Code size="28px" style="fill: #101010; padding-top: 6px" />
 
 				<h2 class="section-heading" style="text-align: left;">More Projects</h2>
 			</div>
-			<p>A collection of interesting projects that I've made over the years.</p>
-			<p style="text-align: left; margin-bottom: 40px">
-				<b>* Click the project icons</b> to view repos, prototypes, and more!
+			<p class="extra-projects__intro">
+				Side projects from over the years. <b>Click the icons</b> for repos, prototypes and demos.
 			</p>
 			<div class="extra-projects__card-grid">
 				<div class="extra-projects__card">
 					<div>
 						<h3>Stations</h3>
 						<p>
-							A train-themed job board and tracker that encourages applying regularly with its
-							'Trip' feature.
+							A train-themed job board and tracker that rewards applying regularly with 'Trips'.
 						</p>
-						<p><strong>Prototyped in Figma</strong></p>
+						<p class="extra-projects__tech">Figma</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a
 							href="https://www.figma.com/design/9BNgvfscJ59olfhXzo50kq/Stations--Public-?node-id=1-156&t=QpUBsA8XsPxCkVZq-1"
 							target="_blank"
 						>
-							<LogoFigma size="32px" style="fill: url(#gradient);" />
+							<LogoFigma size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
-				<div class="extra-projects__card">
+				<!-- <div class="extra-projects__card">
 					<div>
 						<h3>Rochester Greenovation</h3>
 						<p>
 							This project was part of a two-week UX competition hosted by the Rochester Institute
 							of Technology. It challenged students to create practical solutions for real clients.
 						</p>
-						<p><strong>Prototyped in Figma</strong></p>
+						<p class="extra-projects__tech">Figma</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="/rochester-greenovation" target="_blank">
-							<Link size="32px" style="fill: url(#gradient);" />
+							<Link size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
-				</div>
+				</div> -->
 				<div class="extra-projects__card">
 					<div>
 						<h3>Umami AI</h3>
 						<p>
-							A platform for creating and hosting helpful gen AI personas made to do any task.
-							Future plans included file uploads, remixing/forking bots, and embeddable bots.
+							A platform for creating and hosting gen AI personas that can take on any task.
 						</p>
-						<p><strong>Built with Svelte, the ChatGPT API, & Firebase</strong></p>
+						<p class="extra-projects__tech">Svelte · ChatGPT API · Firebase</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="https://github.com/matthewincardona/umami-ai-public" target="_blank">
-							<LogoGithub size="32px" style="fill: url(#gradient)" />
+							<LogoGithub size="24px" style="fill: url(#gradient)" />
 						</a>
 						<a
 							href="https://www.figma.com/proto/879Vqt1b66iVcWuSQucKxv/Umami-AI-UI?page-id=180%3A188&node-id=208-296&viewport=-1008%2C554%2C0.21&t=NvgxM7BGT0iPkcgZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=208%3A296"
 							target="_blank"
 						>
-							<LogoFigma size="32px" style="fill: url(#gradient);" />
+							<LogoFigma size="24px" style="fill: url(#gradient);" />
 						</a>
 						<a href={umamiVideo} target="_blank">
-							<DocumentVideo size="32px" style="fill: url(#gradient);" />
+							<DocumentVideo size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
@@ -246,16 +244,16 @@
 					<div>
 						<h3>Close Up</h3>
 						<p>
-							A secure, privacy-focused video-calling app for couples with an interactive artboard.
+							A private video-calling app for couples with a shared interactive artboard.
 						</p>
-						<p><strong>Built with WebRTC & HTML Canvas</strong></p>
+						<p class="extra-projects__tech">WebRTC · HTML Canvas</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="https://github.com/matthewincardona/close-up" target="_blank">
-							<LogoGithub size="32px" style="fill: url(#gradient);" />
+							<LogoGithub size="24px" style="fill: url(#gradient);" />
 						</a>
 						<a href="https://close-up.pages.dev" target="_blank">
-							<Link size="32px" style="fill: url(#gradient);" />
+							<Link size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
@@ -263,15 +261,13 @@
 					<div>
 						<h3>Jukebox</h3>
 						<p>
-							Jukebox encourages anyone to be a DJ, to connect with their friends over music and be
-							part of the jam. It's purposefully designed and built so only one person needs to have
-							the app downloaded.
+							Lets anyone DJ for their friends, and only one person needs the app installed.
 						</p>
-						<p><strong>Built with Swift & the Spotify API</strong></p>
+						<p class="extra-projects__tech">Swift · Spotify API</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="https://github.com/matthewincardona/jukebox-ios" target="_blank">
-							<LogoGithub size="32px" style="fill: url(#gradient);" />
+							<LogoGithub size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
@@ -279,14 +275,13 @@
 					<div>
 						<h3>Outta Time</h3>
 						<p>
-							A volatile task manager with an ever-present countdown that encourages you to complete
-							your tasks on time.
+							A task manager with an ever-present countdown that keeps you on schedule.
 						</p>
-						<p><strong>Built with Kotlin</strong></p>
+						<p class="extra-projects__tech">Kotlin</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="https://github.com/matthewincardona/outta-time" target="_blank">
-							<LogoGithub size="32px" style="fill: url(#gradient);" />
+							<LogoGithub size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
@@ -294,17 +289,16 @@
 					<div>
 						<h3>Secret Santa Planner</h3>
 						<p>
-							A simple website that creates secret santa groups, allowing assignments to be viewed
-							anonymously and without even the event creator knowing.
+							Creates Secret Santa groups with assignments hidden even from the organizer.
 						</p>
-						<p><strong>Built with Cloudflare Workers & Cloudflare D1</strong></p>
+						<p class="extra-projects__tech">Cloudflare Workers · D1</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
 						<a href="https://github.com/matthewincardona/secret-santa" target="_blank">
-							<LogoGithub size="32px" style="fill: url(#gradient);" />
+							<LogoGithub size="24px" style="fill: url(#gradient);" />
 						</a>
 						<a href="https://secret-santa.matthewincardona.com/" target="_blank">
-							<Link size="32px" style="fill: url(#gradient);" />
+							<Link size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
 				</div>
@@ -462,19 +456,20 @@ EXTRA PROJECTS
 		display: flex;
 		flex-direction: column;
 		margin: auto;
-		max-width: 1600px;
-		padding: 0px 5% 20dvh 5%;
+		max-width: 1200px;
+		padding: 0px 5% 12dvh 5%;
 		margin-top: 5dvh;
 	}
 
+	.extra-projects__intro {
+		margin-bottom: 24px;
+	}
+
 	.extra-projects__card-grid {
-		display: flex;
-		flex-direction: row;
-		margin: auto;
-		justify-content: start;
-		align-items: center;
-		gap: 1em;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 16px;
+		width: 100%;
 	}
 
 	.extra-projects__card {
@@ -483,20 +478,32 @@ EXTRA PROJECTS
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		align-items: start;
+		gap: 16px;
 		text-align: left;
-		padding: 32px;
-		max-width: 600px;
-		width: 100%;
-		height: 280px;
+		padding: 20px 22px;
 		box-shadow:
 			inset 0px 0px 30px -10px rgba(255, 255, 255, 0.249),
 			inset 0px -10px 20px 0px rgba(50, 1, 130, 0.249);
 	}
 
+	.extra-projects__card h3 {
+		margin-bottom: 6px;
+	}
+
+	.extra-projects__card p {
+		font-size: var(--font-small);
+		margin-bottom: 8px;
+	}
+
+	.extra-projects__card .extra-projects__tech {
+		margin-bottom: 0;
+		font-weight: 700;
+		color: rgb(94, 94, 94);
+	}
+
 	.extra-projects__card-toolbar {
 		display: flex;
-		gap: 1.4em;
+		gap: 1em;
 		transition: transform cubic-bezier(0.39, 0.575, 0.565, 1) 0.15s;
 		transform-origin: 0%;
 		width: 100%;
@@ -528,7 +535,7 @@ PROJECTS
 
 	/* Create a two column layout */
 	.project-container {
-		max-width: 1400px;
+		max-width: 1160px;
 		margin: auto;
 		display: flex;
 		flex-direction: column;
@@ -541,9 +548,9 @@ PROJECTS
 		display: grid;
 		grid-template-columns: 0.8fr 1fr;
 		align-items: center;
-		column-gap: 3em;
-		row-gap: 1.5em;
-		padding: clamp(24px, 3vw, 40px);
+		column-gap: 2.5em;
+		row-gap: 1.25em;
+		padding: clamp(20px, 2.5vw, 32px);
 		background-color: #ffffff;
 		border: 1px solid rgba(0, 0, 0, 0.07);
 		border-radius: 16px;
@@ -552,11 +559,16 @@ PROJECTS
 			rgba(0, 0, 0, 0.06) 0px 6px 20px -4px;
 	}
 
+	/* project titles one step down the type scale */
+	.project-card h2 {
+		font-size: var(--font-h3);
+	}
+
 	.project-container__right-panel {
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		padding: clamp(16px, 3vw, 40px);
+		padding: clamp(14px, 2.5vw, 28px);
 		border-radius: 12px;
 		background-color: #f8f5fb;
 		background-image:
@@ -567,7 +579,7 @@ PROJECTS
 	.project__img {
 		width: 100%;
 		height: auto;
-		max-width: 560px;
+		max-width: 480px;
 		transition: transform 0.4s ease-out;
 	}
 
