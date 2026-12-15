@@ -3,6 +3,7 @@
 	import secondDesk from '$lib/assets/secondDesk.webp';
 	import douxDolci2 from '$lib/assets/douxdolci2.webp';
 	import missionThreads from '$lib/assets/missionThreads.webp';
+	import sbc4eHub from '$lib/assets/sbc4eHub.webp';
 	import ISTEPeerFeedbackTool from '$lib/assets/501 peer feedback tool cover.webp';
 	import umamiVideo from '$lib/assets/umami walkthrough.webm';
 	import ArrowRight from 'carbon-icons-svelte/lib/ArrowRight.svelte';
@@ -66,6 +67,28 @@
 				</div>
 				<div class="project-container__right-panel">
 					<img class="project__img" src={missionThreads} alt="Mission Threads project preview" />
+				</div>
+			</article>
+
+			<!-- SBC4E Hub -->
+			<article class="project-card">
+				<div class="project-container__left-panel">
+					<h2>SBC4E Hub</h2>
+					<ul class="tag-container">
+						<li class="project-tag"><span>UI Designer</span></li>
+						<li class="project-tag"><span>Design Systems</span></li>
+					</ul>
+					<p class="project__descr">
+						See how I redesigned the SBC4E Hub, turning a static library of social and behavior
+						change materials into a platform for finding, contributing, curating and planning.
+					</p>
+					<a class="project__btn" href="/sbc4e-hub">
+						Open Project
+						<ArrowRight size="20px" style="fill: var(--body-color)" />
+					</a>
+				</div>
+				<div class="project-container__right-panel">
+					<img class="project__img" src={sbc4eHub} alt="SBC4E Hub project preview" />
 				</div>
 			</article>
 
@@ -162,31 +185,6 @@
 				<b>* Click the project icons</b> to view repos, prototypes, and more!
 			</p>
 			<div class="extra-projects__card-grid">
-				<div class="extra-projects__card">
-					<div>
-						<h3>SBC4E Hub</h3>
-						<p>
-							An online hub for Social Behavior Change for Education (SBC4E) content. Created and
-							pitched in part with the mEducation Alliance.
-						</p>
-						<p><strong>Prototyped in Figma</strong></p>
-					</div>
-					<div class="extra-projects__card-toolbar">
-						<a
-							href="https://www.figma.com/proto/8xADyGAXFSU4Cyy4HEvkaK/SBC4E-Hub?page-id=404%3A1279&node-id=497-4513&viewport=-1313%2C360%2C0.09&t=gQePnSvS7rbt4Zn1-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=497%3A4513"
-							target="_blank"
-						>
-							<LogoFigma size="32px" style="fill: url(#gradient);" />
-						</a>
-						<a
-							class="linear-gradient"
-							href="https://www.figma.com/board/R0Mr5pPeBylCr3rLp2K01a/SBC4E-Platform-Research?node-id=0-1&t=dHLw1BfE5kPiEXvm-1"
-							target="_blank"
-						>
-							<b>Figjam</b>
-						</a>
-					</div>
-				</div>
 				<div class="extra-projects__card">
 					<div>
 						<h3>Stations</h3>

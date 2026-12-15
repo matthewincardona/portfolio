@@ -1,38 +1,127 @@
 <script>
-	import ColorPalette from 'carbon-icons-svelte/lib/ColorPalette.svelte';
-	import Map from 'carbon-icons-svelte/lib/Map.svelte';
-	import Pen from 'carbon-icons-svelte/lib/Pen.svelte';
-	import persona from '$lib/assets/sbc4e/persona.png';
-	import userJourney from '$lib/assets/sbc4e/user-journey.png';
-	import sketch1 from '$lib/assets/sbc4e/sketch1.jpg';
-	import sketch2 from '$lib/assets/sbc4e/sketch2.jpg';
-	import mood1 from '$lib/assets/sbc4e/mood1.png';
-	import mood2 from '$lib/assets/sbc4e/mood2.png';
-	import mood3 from '$lib/assets/sbc4e/mood3.png';
+	import LaptopMockup from '$lib/LaptopMockup.svelte';
+	import mockupScreen from '$lib/assets/mockups/sbc4e-screen.webp';
+	import Idea from 'carbon-icons-svelte/lib/Idea.svelte';
+	import ListChecked from 'carbon-icons-svelte/lib/ListChecked.svelte';
+	import Search from 'carbon-icons-svelte/lib/Search.svelte';
+	import UserMultiple from 'carbon-icons-svelte/lib/UserMultiple.svelte';
+	import Zoom from 'svelte-medium-image-zoom';
+	import 'svelte-medium-image-zoom/dist/styles.css';
+	import homeScreen from '$lib/assets/sbc4e/home.webp';
+	import mobileHome from '$lib/assets/sbc4e/mobile-home.webp';
+	import searchScreen from '$lib/assets/sbc4e/search.webp';
+	import videoScreen from '$lib/assets/sbc4e/video.webp';
+	import contributeScreen from '$lib/assets/sbc4e/contribute.webp';
+	import reviewScreen from '$lib/assets/sbc4e/review.webp';
+	import planScreen from '$lib/assets/sbc4e/plan.webp';
+
+	const personas = [
+		{ name: 'Visitor', descr: 'A program officer looking for tested materials for their topic, country and language.' },
+		{ name: 'Contributor', descr: 'A practitioner sharing materials that worked for their program.' },
+		{ name: 'Editor/Admin', descr: 'The hub team, which reviews submissions and curates content.' },
+		{ name: 'Planner', descr: 'A program team designing a new SBC campaign.' }
+	];
+
+	const stages = [
+		{
+			name: 'Find',
+			img: searchScreen,
+			alt: 'Search results page with filters on the left and resource cards on the right',
+			features: [
+				'Home page with a search-first hero, entry points by topic, resource type, country and audience, a trending bar, new resources, collections, stories and partners.',
+				'Search results with filters, a saved-search option and an empty state.',
+				'Advanced search and topic pages.',
+				'A search popup in the nav: search box, recent searches and popular resources, with no filters.'
+			]
+		},
+		{
+			name: 'View',
+			img: videoScreen,
+			alt: 'Video resource page with a video player and a resource info panel',
+			features: [
+				'Dedicated viewers for each of seven resource types: document, video, audio, illustrated cards, message set, web content and external link.',
+				'A resource info panel showing source, country, language, audience and licence.',
+				'Collection and organization pages.',
+				'Blog list and blog post.'
+			]
+		},
+		{
+			name: 'Contribute',
+			img: contributeScreen,
+			alt: 'Step three of the submission wizard, where contributors describe and tag a resource',
+			features: [
+				'Sign in, registration, email verification and password reset.',
+				'A five-step submission wizard: choose a type, add files, describe and tag, preview, submit.',
+				'A "submitted for review" confirmation, a My contributions dashboard and account settings.'
+			]
+		},
+		{
+			name: 'Manage',
+			img: reviewScreen,
+			alt: 'Admin review screen with a checklist and approve, request changes and reject actions',
+			features: [
+				'Admin dashboard with key metrics, the submissions waiting longest and recent activity.',
+				'Review queue and a detailed review screen with a checklist, edits before publishing, and approve, request changes or reject.',
+				'Content manager with bulk actions, collections and organizations, taxonomy management, and users and roles.'
+			]
+		},
+		{
+			name: 'Plan',
+			img: planScreen,
+			alt: 'Campaign plan editor step with guidance, guiding questions and suggested resources',
+			features: [
+				'Planner intro, My plans, and a new-plan setup with visibility and co-editors.',
+				'A six-step plan editor with guidance, guiding questions and suggested resources at each step.',
+				'A plan summary with progress and export.'
+			]
+		}
+	];
 </script>
+
+<svelte:head>
+	<title>Projects | SBC4E Hub</title>
+</svelte:head>
 
 <div class="case-study">
 	<!-- overview -->
 	<section>
-		<div class="case-study__title">
-			<p>Case Study</p>
-			<h1>SBC4E Hub</h1>
-			<ul class="tag-container">
-				<li class="project-tag"><span>UI Designer</span></li>
-				<li class="project-tag"><span>UX Researcher</span></li>
-			</ul>
+		<div>
+			<div class="case-study__title">
+				<p>Case Study</p>
+				<h1>SBC4E Hub</h1>
+				<LaptopMockup
+					src={mockupScreen}
+					position="top center"
+					alt="SBC4E Hub home page, with a yellow search-first hero and entry points by topic, resource type, country and audience"
+				/>
+			</div>
 			<div class="case-study__container">
-				<div class="case-study__left-panel">
-					<h4>Overview</h4>
+				<div>
+					<h2>Overview</h2>
 					<p>
-						The SBC4E Hub is a project aimed at provide social behavior change materials for
-						education development. It gives users a central website to view resources, contribute
-						their own, and use them in their own projects.
+						The <b>SBC4E Hub</b> is a free online library of social and behavior change (SBC)
+						materials: counselling cards, radio spots, videos, message sets, guides and research from
+						partner organizations working in 42 countries. The original design covered browsing and
+						viewing resources, but had no way for practitioners to contribute their own work, for
+						editors to manage what gets published, or for teams to plan a campaign around the
+						materials.
+					</p>
+					<p>
+						The goal of this redesign was to turn the hub from a static library into a working tool.
+						People should be able to find what they need quickly, share what worked for them, and use
+						the hub's resources to plan their next campaign. All of it should run on a consistent,
+						reusable design system, on desktop and mobile.
 					</p>
 				</div>
-				<div class="case-study__right-panel">
-					<h4>Keywords</h4>
-					<p>UX/UI Design, UX Research</p>
+				<div>
+					<h2>Tools & Roles</h2>
+					<p>
+						UX/UI Design, Design Systems, Information Architecture, Interaction Design, Prototyping
+					</p>
+					<ul class="tag-container">
+						<li class="project-tag"><span>Figma</span></li>
+						<li class="project-tag"><span>FigJam</span></li>
+					</ul>
 				</div>
 			</div>
 		</div>
@@ -42,267 +131,274 @@
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h4>Text Overview</h4>
+				<h2>Background</h2>
 				<p>
-					<strong> Users groups: </strong>
+					The existing high-fidelity designs covered the core browsing experience well, but the
+					product had gaps compared with similar resource hubs in the space. Content could only be
+					added by the team behind the site, so the library depended on a small group to grow. There
+					was no editorial workflow, no admin tools, and nothing connecting the library to the work
+					practitioners actually do with it, which is planning and running campaigns.
 				</p>
-				<ul>
-					<li>
-						beneficiaries: most orgs that are doing projects that support education systems in
-						countries; practically, some combination of donors and orgs
-					</li>
-					<li>ministries of education</li>
-					<li>
-						lots of groups that are members of the mEducation Alliance (funders and project
-						creators, implementing orgs)
-					</li>
-				</ul>
-
-				<p style="margin-top: 40px">
-					<strong> Reasons to use the platform: </strong>
-				</p>
-				<ul>
-					<li>building a community and ability to get points of contact</li>
-					<li>professional development</li>
-					<li>knowledge exchange</li>
-				</ul>
-
 				<p>
-					This is for organizations that are doing projects that support education systems in
-					countries. These can be orgs who have been working on SBC4E for a long time or those who
-					are just getting introduced to it and need somewhere to start. Our goal is to be a
-					knowledge repository that centralizes a lot of this important information and makes it
-					easy to search through and discover new content. It will be an open area for the
-					dissemination of information; a robust and valuable platform that encourages users to keep
-					contributing and others to continue discovering.
+					The visual language was also built around a single display typeface and one-off styles
+					rather than a shared system. That made it hard to scale to dozens of new screens and keep
+					them consistent.
 				</p>
 			</div>
 		</section>
 	</div>
 
-	<!-- competitive positioning analysis -->
+	<!-- information gathering -->
 	<section>
-		<h3 class="icon-heading case-study__section-title"><Map size={24} aria-hidden="true" />Personas & Journey Maps</h3>
-		<div class="case-study__row">
-			<h4>Personas</h4>
-
-			<div class="case-study__flex">
-				<img class="case-study__img" src={persona} alt="" loading="lazy" />
+		<h2 class="case-study__section-title">Information Gathering</h2>
+		<div class="case-study__two-col">
+			<div class="card">
+				<h3 class="icon-heading"><Search size={24} aria-hidden="true" />Competitive Research</h3>
+				<p>
+					I started from a FigJam research board comparing the hub with competing SBC and
+					global-health resource libraries. The review focused on how those sites handle search,
+					resource pages, contribution and curation, and which features they offer beyond a plain
+					library.
+				</p>
+				<p>
+					<a
+						href="https://www.figma.com/board/R0Mr5pPeBylCr3rLp2K01a/SBC4E-Platform-Research?node-id=0-1&t=dHLw1BfE5kPiEXvm-1"
+						target="_blank"
+						rel="noopener noreferrer">Open the research board in FigJam</a
+					>
+				</p>
+			</div>
+			<div class="card">
+				<h3 class="icon-heading"><Idea size={24} aria-hidden="true" />Key Insights</h3>
+				<ul>
+					<li>
+						Competitors that let practitioners contribute grow their libraries faster, but only when
+						submissions go through a clear review process that protects quality.
+					</li>
+					<li>
+						Resource pages work best when they are built around the type of media: a video, an audio
+						series and a set of illustrated cards each need a different viewer.
+					</li>
+					<li>
+						Collections and campaign kits help people find related materials they wouldn't have
+						searched for.
+					</li>
+					<li>
+						Planning tools that connect guidance to real resources set a hub apart from a plain
+						document library.
+					</li>
+					<li>Mobile matters, because many practitioners in the field browse on phones.</li>
+				</ul>
 			</div>
 		</div>
 	</section>
 
-	<!-- product offering -->
-	<div class="bg-wrapper">
-		<section>
-			<div class="case-study__row">
-				<h4>User Journeys</h4>
-				<div class="case-study__flex">
-					<img class="case-study__img" src={userJourney} alt="" loading="lazy" />
-				</div>
-			</div>
-		</section>
-	</div>
-
-	<!-- start of ui/ux design section -->
-	<!-- empathy interviews -->
+	<!-- requirements and decisions -->
 	<section>
-		<h3 class="icon-heading case-study__section-title"><Pen size={24} aria-hidden="true" />LoFi Prototypes</h3>
-		<div class="case-study__row">
-			<h4>Sketches</h4>
+		<div class="card">
+			<h3 class="icon-heading">
+				<ListChecked size={24} aria-hidden="true" />Requirements and Decisions
+			</h3>
 			<p>
-				I created very LoFi sketches to test different ideas out quickly and get some iterate over
-				my work. Below, you can see sketches for different variants of the search and filter and a
-				potential content "forking" system.
+				I wrote a short redesign plan and turned the open questions into decisions with the
+				stakeholder:
 			</p>
-			<div class="case-study__flex">
-				<img class="case-study__img" src={sketch1} alt="" loading="lazy" />
-			</div>
-			<div class="case-study__flex">
-				<img class="case-study__img" src={sketch2} alt="" loading="lazy" />
-			</div>
+			<dl class="decision-list">
+				<div>
+					<dt>Design system</dt>
+					<dd>Adopt the Wondrous Learning design system, with Rubik as the typeface.</dd>
+				</div>
+				<div>
+					<dt>Scope</dt>
+					<dd>Include the admin console and the campaign planner.</dd>
+				</div>
+				<div>
+					<dt>Contributions</dt>
+					<dd>
+						Contributors must sign in, and every submission needs editorial approval before it is
+						published.
+					</dd>
+				</div>
+				<div>
+					<dt>Hosting</dt>
+					<dd>The hub hosts media itself rather than linking out.</dd>
+				</div>
+				<div>
+					<dt>Viewports</dt>
+					<dd>Design desktop and mobile for every screen.</dd>
+				</div>
+			</dl>
 		</div>
 	</section>
 
-	<!-- user personas -->
+	<!-- personas & features -->
+	<section>
+		<h2 class="case-study__section-title">Personas & Features</h2>
+		<div class="card">
+			<h3 class="icon-heading"><UserMultiple size={24} aria-hidden="true" />Four types of user</h3>
+			<div class="persona-grid">
+				{#each personas as persona}
+					<div class="persona">
+						<p><b>{persona.name}</b></p>
+						<p>{persona.descr}</p>
+					</div>
+				{/each}
+			</div>
+		</div>
+
+		<p>The features below are grouped by stage.</p>
+		{#each stages as stage, i}
+			<div class="card stage">
+				<div class="stage__copy">
+					<p class="stage__step">Stage {i + 1}</p>
+					<h3>{stage.name}</h3>
+					<ul>
+						{#each stage.features as feature}
+							<li>{feature}</li>
+						{/each}
+					</ul>
+				</div>
+				<div class="stage__img">
+					<Zoom>
+						<img class="case-study__img" src={stage.img} alt={stage.alt} loading="lazy" />
+					</Zoom>
+				</div>
+			</div>
+		{/each}
+	</section>
+
+	<!-- design system -->
 	<div class="bg-wrapper">
 		<section>
 			<div class="case-study__row">
-				<h4>Moodboard</h4>
+				<h2>Design System</h2>
 				<p>
-					I began researching existing websites to give an idea of what a well-established and
-					working solution could look like.
+					Before building screens, I created the design system and component library in Figma,
+					based on the Wondrous Learning visual style and switched to Rubik:
 				</p>
-				<div class="case-study__flex">
-					<img class="case-study__img" src={mood1} alt="" loading="lazy" />
-				</div>
-				<div class="case-study__flex">
-					<img class="case-study__img" src={mood2} alt="" loading="lazy" />
-				</div>
-				<div class="case-study__flex">
-					<img class="case-study__img" src={mood3} alt="" loading="lazy" />
-				</div>
+				<ul>
+					<li>
+						<b>Variables:</b> color and spacing variables (brand, accent, surface, text, border, spacing
+						and radius).
+					</li>
+					<li><b>Styles:</b> text and effect styles.</li>
+					<li>
+						<b>Components:</b> more than 50, including buttons, inputs, tags, chips, navigation, cards,
+						media players, the admin sidebar and table rows, modals, callouts, plan cards and step
+						indicators. Each has its variants and states.
+					</li>
+				</ul>
+				<p>
+					Building the system first meant every screen could be assembled from shared components and
+					tokens. Later changes, like replacing the display typeface with the H1 style or recoloring
+					dark surfaces to yellow, could then be made once at the component level and apply
+					everywhere.
+				</p>
 			</div>
 		</section>
 	</div>
 
-	<!-- empathy maps -->
+	<!-- prototypes -->
 	<section>
-		<div class="case-study__row">
-			<h4>LoFi Research</h4>
-			<p>As I tested my LoFi sketches with users, I found several key things:</p>
+		<h2 class="case-study__section-title">Prototypes</h2>
+		<div class="card">
+			<p>
+				The final design covers more than 40 screens, each with a desktop and a mobile version,
+				connected in a clickable Figma prototype. The prototype shows:
+			</p>
 			<ul>
 				<li>
-					Forking or having an events calendar could be a great feature to have, but wasn't a must
-					have for an MVP
+					<b>Interactive states:</b> hover and toggle states on buttons, chips, checkboxes, tabs, dropdowns
+					and inputs, built into the components.
 				</li>
 				<li>
-					This site would benefit greatly from being more of a "community of practice" rather than
-					just a document database.
+					<b>Site-wide navigation:</b> sticky headers, a slide-in mobile menu, the search popup and breadcrumbs.
+				</li>
+				<li>
+					<b>Signed-in awareness:</b> "Contribute" goes to Sign in when you're signed out and straight
+					into the submission wizard when you're signed in.
+				</li>
+				<li>
+					<b>Smart card links:</b> each resource card opens the viewer for its media type.
+				</li>
+				<li>
+					<b>End-to-end journeys:</b> contributing (sign in → wizard → submitted → My contributions),
+					reviewing as an admin (queue → review → approve or reject), and planning (intro → new plan
+					→ plan step → summary).
+				</li>
+				<li>
+					<b>Starting points:</b> separate desktop and mobile flows for Visitor, Contributor, Admin and
+					Planner.
 				</li>
 			</ul>
+
+			<iframe
+				title="SBC4E Hub Figma prototype"
+				style="border: 1px solid rgba(0, 0, 0, 0.1);"
+				width="100%"
+				height="700"
+				src="https://embed.figma.com/proto/8xADyGAXFSU4Cyy4HEvkaK/Design-%7C-SBC4E-Hub?node-id=774-4235&viewport=274%2C-624%2C0.1&t=7DNdpqDOCI2Ffpyb-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=774%3A4235&page-id=404%3A1279&embed-host=share"
+				allowfullscreen
+			></iframe>
+
+			<p>
+				Through iteration based on stakeholder feedback, the visual design moved toward a simpler,
+				more legible system. The decorative display typeface was replaced with a bold Rubik H1,
+				light-on-dark surfaces became dark text on Sunbeam yellow, partner logos were rebalanced,
+				and a simple About page was added to explain the hub's purpose.
+			</p>
+
+			<div class="screens">
+				<div class="screens__item">
+					<Zoom>
+						<img
+							class="case-study__img"
+							src={homeScreen}
+							alt="Full SBC4E Hub home page on desktop"
+							loading="lazy"
+						/>
+					</Zoom>
+				</div>
+				<div class="screens__item">
+					<Zoom>
+						<img
+							class="case-study__img"
+							src={mobileHome}
+							alt="Top of the SBC4E Hub home page on mobile"
+							loading="lazy"
+						/>
+					</Zoom>
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<!-- <div class="bg-wrapper">
-      <section>
-        <div class="case-study__row">
-          <h4>User Flow</h4>
-          <img class="case-study__img" src="./assets/second-desk/user-flow.png" alt="" loading="lazy">
-        </div>
-      </section>
-    </div> -->
-
-	<!-- mockups -->
-	<div class="bg-wrapper">
-		<section>
-			<h3 class="icon-heading case-study__section-title"><ColorPalette size={24} aria-hidden="true" />HiFi Prototypes</h3>
-			<div class="case-study__row">
-				<h4>Research Setup</h4>
-				<p>
-					From my research in the LoFi stage, I was able to create a higher fidelity prototype that
-					I could use to test a more concrete design.
-					<iframe
-						title="Figma prototype"
-						style="border: 1px solid rgba(0, 0, 0, 0.1);"
-						width="1200"
-						height="450"
-						src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2F8xADyGAXFSU4Cyy4HEvkaK%2FPrototype%3Ftype%3Ddesign%26node-id%3D497-4513%26t%3DLdSms4aIq70suIym-1%26scaling%3Dmin-zoom%26page-id%3D404%253A1279%26starting-point-node-id%3D418%253A9179%26mode%3Ddesign"
-						allowfullscreen></iframe>
-					<strong> Metrics: </strong>
-				</p>
-				<ul>
-					<li>
-						Gauge Clarity of Menu Options and Labels: Assess the clarity and intuitiveness of menu
-						options and labels. Determine if users can easily understand and locate different
-						sections of the app.
-					</li>
-					<li>
-						Test Navigation Ease: Measure the ease of navigation within the app. Identify any
-						potential difficulties users may encounter while navigating through the platform.
-					</li>
-					<li>
-						Assess Visual Appeal: Understand participants' perceptions of the visual appeal of the
-						app's design. Evaluate if the design aligns with the intended aesthetic for a platform
-						focused on international development in education.
-					</li>
-					<li>
-						Explore User Recommendations: Assess the likelihood of participants recommending the
-						platform to others interested in international education development. Understand the
-						potential for positive word-of-mouth and user advocacy.
-					</li>
-					<li>
-						Uncover Areas for Improvement: Identify any pain points or areas of dissatisfaction in
-						the user experience. Pinpoint aspects that might need improvement to enhance overall
-						usability and satisfaction.
-					</li>
-					<p style="margin-top:40px">
-						<strong> Tasks: </strong>
-					</p>
-					<ul>
-						<ul>
-							<li>
-								Contribute a resource: Add a new resource to the hub by filling out the contribution
-								form and submitting it.
-							</li>
-							<li>View a blog post: Open a blog post and view it.</li>
-							<li>
-								View a resource: Open a resource and view it, including looking at file attachments.
-							</li>
-							<li>
-								Search/filter resources: Use search and filter to look for specific resources.
-							</li>
-						</ul>
-						<p style="margin-top:40px">
-							<strong> Metrics: </strong>
-						</p>
-						<ul>
-							<li>
-								Feedback and Comments Analysis: Qualitative analysis of user feedback and comments,
-								providing insights into specific issues, preferences, and suggestions for
-								improvement.
-							</li>
-							<li>
-								Time on Task: The average time users spend on completing specific tasks, providing
-								insights into task complexity and efficiency.
-							</li>
-							<li>
-								User Satisfaction Scores: Ratings provided by users on overall satisfaction with the
-								platform's design, functionality, and content relevance.
-							</li>
-							<p>Number of participants: 5 Method of Analysis: Online survey</p>
-						</ul>
-					</ul>
-				</ul>
-			</div>
-		</section>
-	</div>
-
-	<!-- start of development section -->
-	<!-- mvp -->
+	<!-- reflection -->
 	<section>
-		<div class="case-study__row">
-			<h4>Research Analysis</h4>
+		<h2 class="case-study__section-title">Project Reflection</h2>
+		<div class="card">
 			<p>
-				Before analyzing the survey results, it’s important to look at the verbal feedback I was
-				given.
+				The redesign turned the SBC4E Hub from a browse-only library into a full platform for
+				finding, contributing, curating and planning. The system-first approach made a large scope
+				(about 80 frames plus menus and popups) manageable, and made late visual changes quick and
+				consistent.
 			</p>
-
-			<p>
-				<strong> Visuals: </strong>
-				In my initial tests, despite how lively the very playful and colorful design looked to me, people
-				preferred the more blue one. They often said that it was easier to follow and more obvious where
-				they were supposed to be looking, eg. the hierarchy was stronger. The very gray and simple design
-				was given points for simplicity, but people with more of a designer’s eye were not too interested
-				in scrolling through gray boxes all day, nor could they see themselves using this version for
-				long periods of time.
-			</p>
-
-			<p>
-				<strong> Content: </strong>
-				It was no surprise to me that people tended to favor the more information dense version of the
-				resource cards. They felt like they were missing out on important information with the less detailed
-				ones and that the design was taking precedence over the content. They also thought it would make
-				searching through a long list of cards much harder, as you would have to open them more frequently
-				in order to find the right ones.
-			</p>
-
-			<p>
-				<strong> Survey results: </strong>
-				Some of it was focused on missing elements in the prototype. Things such as missing the navbar
-				on the top of every page or missing the ability to view an organization’s profile (which is a
-				great idea and something that should be included in a future iteration, but is not part of the
-				original task flow). Besides the navbar issue, the participants had no problems getting around
-				the site. They reported that everything was clear and easy to get to. When creating the prototype
-				I made sure to include multiple ways to complete the same task, such as being able to filter
-				by topic by either using the filter dropdown or by clicking on the tag in a card. Someone had
-				mentioned that the colors might be difficult for certain people to see, so I made slight adjustments
-				to the contrast and checked it using an accessibility checker. Someone else was thinking ahead
-				to when there’s going to be a lot more resources, suggesting that each card could use even more
-				info and potentially a preview window. Although this might be a great future idea, for now this
-				is essentially all of the information available for each card and it shows exactly what the user
-				needs to see for how few items there currently are.
-			</p>
+			<ol>
+				<li>
+					<b>Validate with real users.</b> Most decisions were based on competitive research and stakeholder
+					input. The next step is usability testing with practitioners and editors, especially on the
+					submission wizard and the review flow.
+				</li>
+				<li>
+					<b>Prove out the contribution model.</b> Contributions depend on people choosing to share their
+					work. Measuring submission rates, review turnaround and drop-off in the wizard would show where
+					to reduce friction.
+				</li>
+				<li>
+					<b>Strengthen search and metadata.</b> Search quality depends on consistent tagging. Refining
+					the taxonomy and the tagging step for contributors would improve results and filters over time.
+				</li>
+			</ol>
 		</div>
 	</section>
 </div>
@@ -312,5 +408,112 @@
 		margin-bottom: 0px;
 		font-weight: bold;
 		color: rgb(94, 94, 94);
+	}
+
+	.decision-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 16px;
+		margin: 16px 0 0;
+	}
+
+	.decision-list > div,
+	.persona {
+		background-color: rgba(114, 114, 114, 0.06);
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		border-radius: 12px;
+		padding: 16px 18px;
+	}
+
+	/* global.css sets the body font per element and doesn't cover dt/dd */
+	.decision-list :is(dt, dd) {
+		font-family: 'JetBrains Mono', monospace;
+		color: var(--body-color);
+		font-size: var(--font-base);
+		line-height: 140%;
+	}
+
+	.decision-list dt {
+		font-weight: 700;
+		margin-bottom: 6px;
+	}
+
+	.decision-list dd {
+		margin: 0;
+	}
+
+	.persona-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 16px;
+		margin-top: 16px;
+	}
+
+	.persona p {
+		margin: 0;
+	}
+
+	.persona p + p {
+		margin-top: 6px;
+	}
+
+	/* one card per stage: features beside a screenshot, cropped to the top of the screen */
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: 32px;
+		align-items: start;
+	}
+
+	.stage__step {
+		margin: 0;
+		font-weight: 700;
+		color: rgb(94, 94, 94);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-size: var(--font-small);
+	}
+
+	.stage__img {
+		max-height: 420px;
+		overflow: hidden;
+		border-radius: 6px;
+	}
+
+	.stage__img .case-study__img {
+		margin-bottom: 0;
+	}
+
+	.stage ul {
+		margin-bottom: 0;
+	}
+
+	/* desktop and mobile home page side by side, cropped to the top; click to see the whole page */
+	.screens {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+		gap: 24px;
+		align-items: start;
+		margin-top: 24px;
+	}
+
+	.screens__item {
+		max-height: 640px;
+		overflow: hidden;
+		border-radius: 6px;
+	}
+
+	.screens__item .case-study__img {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 760px) {
+		.stage {
+			grid-template-columns: 1fr;
+		}
+
+		.screens {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		}
 	}
 </style>
