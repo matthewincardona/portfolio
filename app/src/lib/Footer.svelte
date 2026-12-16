@@ -12,7 +12,7 @@
 		<LogoGithub size="40px" style="fill: var(--body-color)" />
 	</a>
 
-	<a href="mailto:matthew@douxdolci.com" target="_blank">
+	<a href="mailto:hello@matthewincardona.com" target="_blank">
 		<Email size="40px" style="fill: var(--body-color)" />
 	</a>
 	<a href="https://exploration.matthewincardona.com/" target="_blank" style="margin-top: 7px;"

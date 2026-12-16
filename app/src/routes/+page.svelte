@@ -38,7 +38,7 @@
 			title: 'Freelance Web Design',
 			tags: ['Founder', 'Web Designer'],
 			description:
-				'Explore projects from my freelance web design business, DouxDolci Web Design, where I work one-on-one with a variety of clients to improve their online presence.',
+				'Explore projects from my freelance web design business, where I work one-on-one with a variety of clients to improve their online presence.',
 			href: '/web-design',
 			img: douxDolci2,
 			alt: 'Web design project preview'
@@ -229,9 +229,7 @@
 				<div class="extra-projects__card">
 					<div>
 						<h3>Umami AI</h3>
-						<p>
-							A platform for creating and hosting gen AI personas that can take on any task.
-						</p>
+						<p>A platform for creating and hosting gen AI personas that can take on any task.</p>
 						<p class="extra-projects__tech">Svelte · ChatGPT API · Firebase</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
@@ -252,9 +250,7 @@
 				<div class="extra-projects__card">
 					<div>
 						<h3>Close Up</h3>
-						<p>
-							A private video-calling app for couples with a shared interactive artboard.
-						</p>
+						<p>A private video-calling app for couples with a shared interactive artboard.</p>
 						<p class="extra-projects__tech">WebRTC · HTML Canvas</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
@@ -269,9 +265,7 @@
 				<div class="extra-projects__card">
 					<div>
 						<h3>Jukebox</h3>
-						<p>
-							Lets anyone DJ for their friends, and only one person needs the app installed.
-						</p>
+						<p>Lets anyone DJ for their friends, and only one person needs the app installed.</p>
 						<p class="extra-projects__tech">Swift · Spotify API</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
@@ -283,9 +277,7 @@
 				<div class="extra-projects__card">
 					<div>
 						<h3>Outta Time</h3>
-						<p>
-							A task manager with an ever-present countdown that keeps you on schedule.
-						</p>
+						<p>A task manager with an ever-present countdown that keeps you on schedule.</p>
 						<p class="extra-projects__tech">Kotlin</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
@@ -297,9 +289,7 @@
 				<div class="extra-projects__card">
 					<div>
 						<h3>Secret Santa Planner</h3>
-						<p>
-							Creates Secret Santa groups with assignments hidden even from the organizer.
-						</p>
+						<p>Creates Secret Santa groups with assignments hidden even from the organizer.</p>
 						<p class="extra-projects__tech">Cloudflare Workers · D1</p>
 					</div>
 					<div class="extra-projects__card-toolbar">
@@ -398,7 +388,11 @@
 		position: relative;
 		z-index: 2;
 		margin-top: calc(-1 * var(--slider-overlap));
-		background: linear-gradient(to bottom, transparent var(--slider-overlap), #f4f4f5 var(--slider-overlap));
+		background: linear-gradient(
+			to bottom,
+			transparent var(--slider-overlap),
+			#f4f4f5 var(--slider-overlap)
+		);
 	}
 
 	.project-slider {
@@ -641,9 +635,7 @@ PROJECTS
 		flex-direction: column;
 		gap: 20px;
 		/* side cards: smaller and faded; scaled cards are pulled in so the gap still looks even */
-		transform: translateX(
-				calc(var(--offset) * (100% * (1 + var(--side-scale)) / 2 + var(--gap)))
-			)
+		transform: translateX(calc(var(--offset) * (100% * (1 + var(--side-scale)) / 2 + var(--gap))))
 			scale(var(--side-scale));
 		opacity: 0.55;
 		z-index: 1;

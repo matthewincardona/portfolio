@@ -22,7 +22,11 @@
 		<div class="case-study__title">
 			<p>Case Studies</p>
 			<h1>Freelance Web Design</h1>
-			<LaptopMockup src={mockupScreen} position="top left" alt="mEducation Alliance home page with the headline Wondrous Learning" />
+			<LaptopMockup
+				src={mockupScreen}
+				position="top left"
+				alt="mEducation Alliance home page with the headline Wondrous Learning"
+			/>
 			<!-- <ul class="tag-container">
 				<li class="project-tag"><span>Founder</span></li>
 				<li class="project-tag"><span>Web Designer</span></li>
@@ -31,16 +35,10 @@
 				<div class="case-study__left-panel">
 					<h2>Overview</h2>
 					<p>
-						I started my freelance business, DouxDolci Web Design, a number of years ago as a way to
-						get my foot in the door and learn web design professionally. Since then, I've worked
-						with a number of small businesses and nonprofit groups, creating custom websites that
-						fit their user's needs and could be managed without the need for a web designer.
-					</p>
-					<p>
-						To learn more about DouxDolci, you can visit the website
-						<a href="https://douxdolci.com" target="_blank" rel="noopener noreferrer"
-							><u>here.</u></a
-						>
+						I started my freelance business a number of years ago as a way to get my foot in the
+						door and learn web design professionally. Since then, I've worked with a number of small
+						businesses and nonprofit groups, creating custom websites that fit their user's needs
+						and could be managed by their team.
 					</p>
 				</div>
 				<div class="case-study__right-panel">
@@ -153,8 +151,8 @@
 
 			<div class="card">
 				<p>
-					Designed and developed a custom website for local author Yvette Simmons to showcase her work
-					and connect with readers.
+					Designed and developed a custom website for local author Yvette Simmons to showcase her
+					work and connect with readers.
 				</p>
 				<ul>
 					<li>
@@ -162,8 +160,8 @@
 						Yvette's personal journey and professional accomplishments to create authentic visitor engagement
 					</li>
 					<li>
-						<strong>Visual Appeal:</strong> Integrated vibrant imagery and thoughtful animations that capture
-						her dynamic personality and literary voice
+						<strong>Visual Appeal:</strong> Integrated vibrant imagery and thoughtful animations that
+						capture her dynamic personality and literary voice
 					</li>
 					<li>
 						<strong>User Engagement:</strong> Strategically placed call-to-action buttons to drive book
@@ -175,7 +173,9 @@
 					</li>
 				</ul>
 
-				<h3 class="icon-heading"><Accessibility size={24} aria-hidden="true" />Accessibility Enhancements:</h3>
+				<h3 class="icon-heading">
+					<Accessibility size={24} aria-hidden="true" />Accessibility Enhancements:
+				</h3>
 				<ul>
 					<li>Added descriptive alt text to images for screen readers.</li>
 					<li>Conducted thorough screen reader testing to improve navigation.</li>
@@ -183,7 +183,8 @@
 					<li>Adjusted color contrast to meet WCAG guidelines for readability.</li>
 					<li>Assigned appropriate ARIA roles to buttons and navigation elements.</li>
 					<li>
-						Refined the HTML structure and heading hierarchy for better screen reader interpretation.
+						Refined the HTML structure and heading hierarchy for better screen reader
+						interpretation.
 					</li>
 				</ul>
 			</div>
