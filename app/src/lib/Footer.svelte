@@ -15,9 +15,9 @@
 	<a href="mailto:hello@matthewincardona.com" target="_blank">
 		<Email size="40px" style="fill: var(--body-color)" />
 	</a>
-	<a href="https://exploration.matthewincardona.com/" target="_blank" style="margin-top: 7px;"
+	<!-- <a href="https://exploration.matthewincardona.com/" target="_blank" style="margin-top: 7px;"
 		>Explore More Work</a
-	>
+	> -->
 </footer>
 
 <style>
