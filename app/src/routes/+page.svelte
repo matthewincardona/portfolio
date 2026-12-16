@@ -29,7 +29,7 @@
 			title: 'SBC4E Hub',
 			tags: ['UI Designer', 'Design Systems'],
 			description:
-				'See how I redesigned the SBC4E Hub, turning a static library of social and behavior change materials into a platform for finding, contributing, curating and planning.',
+				'See how I designed the SBC4E Hub from scratch: a pitch-ready prototype of a platform for finding, sharing and planning with social and behavior change materials.',
 			href: '/sbc4e-hub',
 			img: sbc4eHub,
 			alt: 'SBC4E Hub project preview'

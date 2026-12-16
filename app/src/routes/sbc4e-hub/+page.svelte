@@ -14,10 +14,131 @@
 	import contributeScreen from '$lib/assets/sbc4e/contribute.webp';
 	import reviewScreen from '$lib/assets/sbc4e/review.webp';
 	import planScreen from '$lib/assets/sbc4e/plan.webp';
+	import ArrowUpRight from 'carbon-icons-svelte/lib/ArrowUpRight.svelte';
+	import oerBoard from '$lib/assets/sbc4e/research/oer.webp';
+	import flnBoard from '$lib/assets/sbc4e/research/fln.webp';
+	import focusBoard from '$lib/assets/sbc4e/research/focus.webp';
+	import compassBoard from '$lib/assets/sbc4e/research/compass.webp';
+	import unicefBoard from '$lib/assets/sbc4e/research/unicef.webp';
+	import dspaceBoard from '$lib/assets/sbc4e/research/dspace.webp';
+	import omekaBoard from '$lib/assets/sbc4e/research/omeka.webp';
+	import dsFoundations from '$lib/assets/sbc4e/design-system/foundations.webp';
+	import dsCards from '$lib/assets/sbc4e/design-system/cards.webp';
+	import dsLabels from '$lib/assets/sbc4e/design-system/labels.webp';
+	import dsForms from '$lib/assets/sbc4e/design-system/forms.webp';
+	import dsNav from '$lib/assets/sbc4e/design-system/nav.webp';
+	import dsMedia from '$lib/assets/sbc4e/design-system/media.webp';
+
+	const RESEARCH_BOARD =
+		'https://www.figma.com/board/R0Mr5pPeBylCr3rLp2K01a/Research-%7C-SBC4E-Hub?node-id=0-1&t=zdWp2rljGm2g0U3A-1';
+	const DESIGN_FILE =
+		'https://www.figma.com/design/8xADyGAXFSU4Cyy4HEvkaK/Design-%7C-SBC4E-Hub?node-id=763-1369&t=L7Pv3trTlWK9HQ8I-4';
+
+	// platforms compared on the FigJam research board
+	const platforms = [
+		{
+			name: 'The Compass for SBC',
+			org: 'Johns Hopkins',
+			studied: ['Search & filter', 'Resources', 'Contributing'],
+			finding:
+				'Rich filters by topic, country, language and resource type, plus visible topic tags on results.',
+			img: compassBoard
+		},
+		{
+			name: 'UNICEF SBC Guidance',
+			org: 'UNICEF',
+			studied: ['Home', 'Search', 'Resources', 'Contributing'],
+			finding: 'Search suggestions on the home page double as category filters.',
+			img: unicefBoard
+		},
+		{
+			name: 'FLN Hub',
+			org: 'Foundational learning',
+			studied: ['Home', 'Evidence menu', 'Advanced search', 'Resources'],
+			finding:
+				'Tags show both the type of content and what is inside it, and info lives in a side panel.',
+			img: flnBoard
+		},
+		{
+			name: 'FOCUS',
+			org: 'An SBC/C planner',
+			studied: ['Onboarding', 'Planner'],
+			finding:
+				"A step-by-step planner with resources attached to each step, the model for the hub's campaign planner.",
+			img: focusBoard
+		},
+		{
+			name: 'OER Commons',
+			org: 'Open educational resources',
+			studied: ['Search', 'Resources', 'Contributing'],
+			finding:
+				'Resources can embed websites, documents and multiple files, with a guided upload process.',
+			img: oerBoard
+		},
+		{
+			name: 'DSpace',
+			org: 'Repository software',
+			studied: ['Admin', 'Collections', 'Item pages'],
+			finding: 'A slide-out control panel gives admins only the essential tools to manage content.',
+			img: dspaceBoard
+		},
+		{
+			name: 'Omeka',
+			org: 'Collections platform',
+			studied: ['Admin dashboard', 'User roles', 'Collections'],
+			finding: 'A simple dashboard of recent items and clear user roles for managing contributors.',
+			img: omekaBoard
+		}
+	];
+
+	// pages of the design system shown in the viewer
+	const systemPages = [
+		{
+			name: 'Foundations',
+			descr: 'Color, surface and text variables, the type ramp, spacing and radius.',
+			img: dsFoundations
+		},
+		{
+			name: 'Cards & content',
+			descr:
+				'Resource, blog and collection cards, topic tiles, file rows and the resource info panel.',
+			img: dsCards
+		},
+		{
+			name: 'Labels & feedback',
+			descr:
+				'Badges, type and topic tags, filter and status chips, avatars, toasts and empty states.',
+			img: dsLabels
+		},
+		{
+			name: 'Forms',
+			descr:
+				'Inputs, selects, choice controls, search with suggestions and the file upload dropzone.',
+			img: dsForms
+		},
+		{
+			name: 'Navigation',
+			descr: 'Site header and footer for desktop and mobile, signed in and signed out.',
+			img: dsNav
+		},
+		{
+			name: 'Media & workspace',
+			descr:
+				'Video, audio and document viewers, modals, admin table rows, callouts and plan cards.',
+			img: dsMedia
+		}
+	];
+	let systemPage = 0;
 
 	const personas = [
-		{ name: 'Visitor', descr: 'A program officer looking for tested materials for their topic, country and language.' },
-		{ name: 'Contributor', descr: 'A practitioner sharing materials that worked for their program.' },
+		{
+			name: 'Visitor',
+			descr: 'A program officer looking for tested materials for their topic, country and language.'
+		},
+		{
+			name: 'Contributor',
+			descr: 'A practitioner sharing materials that worked for their program.'
+		},
 		{ name: 'Editor/Admin', descr: 'The hub team, which reviews submissions and curates content.' },
 		{ name: 'Planner', descr: 'A program team designing a new SBC campaign.' }
 	];
@@ -99,18 +220,17 @@
 				<div>
 					<h2>Overview</h2>
 					<p>
-						The <b>SBC4E Hub</b> is a free online library of social and behavior change (SBC)
+						The <b>SBC4E Hub</b> is a planned free online library of social and behavior change (SBC)
 						materials: counselling cards, radio spots, videos, message sets, guides and research from
-						partner organizations working in 42 countries. The original design covered browsing and
-						viewing resources, but had no way for practitioners to contribute their own work, for
-						editors to manage what gets published, or for teams to plan a campaign around the
-						materials.
+						partner organizations working in 42 countries.
 					</p>
 					<p>
-						The goal of this redesign was to turn the hub from a static library into a working tool.
-						People should be able to find what they need quickly, share what worked for them, and use
-						the hub's resources to plan their next campaign. All of it should run on a consistent,
-						reusable design system, on desktop and mobile.
+						Working with the mEducation Alliance and Save the Children, My job was to design a <b
+							>prototype that could be pitched to attract funding</b
+						> for the hub. There was no existing design, so I started from scratch: researching the space,
+						defining what the hub needed to do, building a design system, and turning it all into a clickable
+						prototype that shows funders how people would find resources, share their own work, and plan
+						campaigns, on desktop and mobile.
 					</p>
 				</div>
 				<div>
@@ -133,16 +253,15 @@
 			<div class="case-study__row">
 				<h2>Background</h2>
 				<p>
-					The existing high-fidelity designs covered the core browsing experience well, but the
-					product had gaps compared with similar resource hubs in the space. Content could only be
-					added by the team behind the site, so the library depended on a small group to grow. There
-					was no editorial workflow, no admin tools, and nothing connecting the library to the work
-					practitioners actually do with it, which is planning and running campaigns.
+					The hub started as an idea with no designs, screens or product requirements behind it. To
+					raise money for it, the team needed something funders could see and click through, rather
+					than a description of what the hub might become.
 				</p>
 				<p>
-					The visual language was also built around a single display typeface and one-off styles
-					rather than a shared system. That made it hard to scale to dozens of new screens and keep
-					them consistent.
+					That meant the prototype had to do two jobs at once. It had to be convincing enough to
+					pitch, and grounded enough in research that it could become the real product if the
+					funding came through. Every part of it, from who the users are to how content gets
+					published, had to be worked out from the ground up.
 				</p>
 			</div>
 		</section>
@@ -155,16 +274,15 @@
 			<div class="card">
 				<h3 class="icon-heading"><Search size={24} aria-hidden="true" />Competitive Research</h3>
 				<p>
-					I started from a FigJam research board comparing the hub with competing SBC and
-					global-health resource libraries. The review focused on how those sites handle search,
+					With nothing to build on, I started with research. I set up a FigJam board comparing
+					existing SBC and global-health resource libraries to learn what the hub would need to
+					offer and where it could stand out. The review focused on how those sites handle search,
 					resource pages, contribution and curation, and which features they offer beyond a plain
 					library.
 				</p>
 				<p>
-					<a
-						href="https://www.figma.com/board/R0Mr5pPeBylCr3rLp2K01a/SBC4E-Platform-Research?node-id=0-1&t=dHLw1BfE5kPiEXvm-1"
-						target="_blank"
-						rel="noopener noreferrer">Open the research board in FigJam</a
+					<a href={RESEARCH_BOARD} target="_blank" rel="noopener noreferrer"
+						>Open the research board in FigJam</a
 					>
 				</p>
 			</div>
@@ -191,6 +309,41 @@
 				</ul>
 			</div>
 		</div>
+		<div class="card research">
+			<div class="research__head">
+				<div>
+					<h3>Platforms reviewed</h3>
+					<p>
+						I captured {platforms.length} platforms screen by screen on the board, annotating how each
+						handles search, resource pages, contributing and admin. Click a board to enlarge it.
+					</p>
+				</div>
+				<a class="figma-link" href={RESEARCH_BOARD} target="_blank" rel="noopener noreferrer"
+					>Open board in FigJam <ArrowUpRight size={16} aria-hidden="true" /></a
+				>
+			</div>
+			<ul class="research__list">
+				{#each platforms as platform}
+					<li class="research__item">
+						<div class="research__img">
+							<Zoom>
+								<img
+									src={platform.img}
+									alt="Research board section for {platform.name}, with annotated screenshots"
+									loading="lazy"
+								/>
+							</Zoom>
+						</div>
+						<p class="research__org">{platform.org}</p>
+						<p class="research__name"><b>{platform.name}</b></p>
+						<ul class="research__studied" aria-label="Areas studied">
+							{#each platform.studied as area}<li>{area}</li>{/each}
+						</ul>
+						<p class="research__finding">{platform.finding}</p>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</section>
 
 	<!-- requirements and decisions -->
@@ -200,8 +353,8 @@
 				<ListChecked size={24} aria-hidden="true" />Requirements and Decisions
 			</h3>
 			<p>
-				I wrote a short redesign plan and turned the open questions into decisions with the
-				stakeholder:
+				From the research, I wrote a project plan and worked through the open questions with the
+				stakeholder to set the scope of the prototype:
 			</p>
 			<dl class="decision-list">
 				<div>
@@ -273,8 +426,8 @@
 			<div class="case-study__row">
 				<h2>Design System</h2>
 				<p>
-					Before building screens, I created the design system and component library in Figma,
-					based on the Wondrous Learning visual style and switched to Rubik:
+					Before building screens, I created the design system and component library in Figma, based
+					on the Wondrous Learning visual style and switched to Rubik:
 				</p>
 				<ul>
 					<li>
@@ -284,8 +437,8 @@
 					<li><b>Styles:</b> text and effect styles.</li>
 					<li>
 						<b>Components:</b> more than 50, including buttons, inputs, tags, chips, navigation, cards,
-						media players, the admin sidebar and table rows, modals, callouts, plan cards and step
-						indicators. Each has its variants and states.
+						media players, the admin sidebar and table rows, modals, callouts, plan cards and step indicators.
+						Each has its variants and states.
 					</li>
 				</ul>
 				<p>
@@ -294,6 +447,49 @@
 					dark surfaces to yellow, could then be made once at the component level and apply
 					everywhere.
 				</p>
+				<div class="system">
+					<div class="system__tabs" role="tablist" aria-label="Design system pages">
+						{#each systemPages as page, i}
+							<button
+								role="tab"
+								id="system-tab-{i}"
+								aria-selected={systemPage === i}
+								aria-controls="system-panel"
+								tabindex={systemPage === i ? 0 : -1}
+								class:active={systemPage === i}
+								on:click={() => (systemPage = i)}
+								on:keydown={(e) => {
+									if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+									const n = systemPages.length;
+									systemPage = (systemPage + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
+									document.getElementById(`system-tab-${systemPage}`)?.focus();
+								}}>{page.name}</button
+							>
+						{/each}
+					</div>
+					<div
+						class="system__panel"
+						id="system-panel"
+						role="tabpanel"
+						aria-labelledby="system-tab-{systemPage}"
+					>
+						<p class="system__descr">{systemPages[systemPage].descr}</p>
+						{#key systemPage}
+							<div class="system__img">
+								<Zoom>
+									<img
+										src={systemPages[systemPage].img}
+										alt="{systemPages[systemPage]
+											.name} page of the SBC4E Hub design system in Figma"
+									/>
+								</Zoom>
+							</div>
+						{/key}
+					</div>
+					<a class="figma-link" href={DESIGN_FILE} target="_blank" rel="noopener noreferrer"
+						>Open the component library in Figma <ArrowUpRight size={16} aria-hidden="true" /></a
+					>
+				</div>
 			</div>
 		</section>
 	</div>
@@ -323,8 +519,8 @@
 				</li>
 				<li>
 					<b>End-to-end journeys:</b> contributing (sign in → wizard → submitted → My contributions),
-					reviewing as an admin (queue → review → approve or reject), and planning (intro → new plan
-					→ plan step → summary).
+					reviewing as an admin (queue → review → approve or reject), and planning (intro → new plan →
+					plan step → summary).
 				</li>
 				<li>
 					<b>Starting points:</b> separate desktop and mobile flows for Visitor, Contributor, Admin and
@@ -348,7 +544,7 @@
 				and a simple About page was added to explain the hub's purpose.
 			</p>
 
-			<div class="screens">
+			<!-- <div class="screens">
 				<div class="screens__item">
 					<Zoom>
 						<img
@@ -369,7 +565,7 @@
 						/>
 					</Zoom>
 				</div>
-			</div>
+			</div> -->
 		</div>
 	</section>
 
@@ -378,10 +574,10 @@
 		<h2 class="case-study__section-title">Project Reflection</h2>
 		<div class="card">
 			<p>
-				The redesign turned the SBC4E Hub from a browse-only library into a full platform for
-				finding, contributing, curating and planning. The system-first approach made a large scope
-				(about 80 frames plus menus and popups) manageable, and made late visual changes quick and
-				consistent.
+				Starting from nothing, the project produced a complete, pitch-ready prototype of the SBC4E
+				Hub as a platform for finding, contributing, curating and planning. The system-first
+				approach made a large scope (about 80 frames plus menus and popups) manageable, and made
+				late visual changes quick and consistent.
 			</p>
 			<ol>
 				<li>
@@ -497,7 +693,10 @@
 		margin-top: 24px;
 	}
 
+	/* position: relative so the zoom library's full-size overlay is clipped too,
+	   otherwise it hangs below the page and leaves a gap under the footer */
 	.screens__item {
+		position: relative;
 		max-height: 640px;
 		overflow: hidden;
 		border-radius: 6px;
@@ -515,5 +714,174 @@
 		.screens {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		}
+	}
+
+	/* research: a row of platform boards that scrolls sideways */
+	.research__head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px 24px;
+	}
+
+	.research__head > div {
+		flex: 1 1 420px;
+	}
+
+	.research__list {
+		list-style: none;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(240px, 30%);
+		gap: 20px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		margin: 20px -4px 0;
+		padding: 4px 4px 16px;
+	}
+
+	.research__list li::marker,
+	.research__list li::before {
+		content: none;
+	}
+
+	.research__item {
+		scroll-snap-align: start;
+		margin: 0;
+		padding: 0;
+	}
+
+	.research__img {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: 10px;
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		background: #f4f4f5;
+		margin-bottom: 12px;
+	}
+
+	.research__img img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top left;
+		transition: transform 0.3s ease-out;
+	}
+
+	.research__img:hover img {
+		transform: scale(1.04);
+	}
+
+	.research__org {
+		font-size: var(--font-small);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: rgb(110, 110, 110);
+		margin: 0;
+	}
+
+	.research__name {
+		margin: 2px 0 8px;
+	}
+
+	.research__studied {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 0;
+		margin: 0 0 8px;
+	}
+
+	.research__studied li {
+		font-size: 0.75rem;
+		padding: 2px 10px;
+		margin: 0;
+		border-radius: 999px;
+		background: rgba(228, 0, 102, 0.08);
+		color: var(--cta-color);
+	}
+
+	.research__finding {
+		font-size: var(--font-small);
+		margin: 0;
+	}
+
+	/* design system viewer: tabs over one large preview */
+	.system {
+		margin-top: 12px;
+	}
+
+	.system__tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	.system__tabs button {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: var(--font-small);
+		padding: 6px 14px;
+		border-radius: 999px;
+		border: 1px solid rgba(0, 0, 0, 0.12);
+		background: #fff;
+		color: var(--body-color);
+		cursor: pointer;
+		transition:
+			background-color 0.15s ease-out,
+			border-color 0.15s ease-out,
+			color 0.15s ease-out;
+	}
+
+	.system__tabs button:hover {
+		border-color: var(--cta-color);
+	}
+
+	.system__tabs button.active {
+		background: var(--cta-color);
+		border-color: var(--cta-color);
+		color: #fff;
+	}
+
+	.system__descr {
+		font-size: var(--font-small);
+		color: rgb(94, 94, 94);
+	}
+
+	.system__img {
+		position: relative;
+		max-height: 640px;
+		overflow: auto;
+		border-radius: 10px;
+		border: 1px solid rgba(0, 0, 0, 0.08);
+		background: #f4f4f5;
+		animation: system-in 0.3s ease-out;
+	}
+
+	.system__img img {
+		display: block;
+		width: 100%;
+	}
+
+	@keyframes system-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	.figma-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 16px;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.figma-link :global(svg) {
+		fill: currentColor;
 	}
 </style>

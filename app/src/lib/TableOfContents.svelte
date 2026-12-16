@@ -12,6 +12,9 @@
 
 	let items = [];
 	let activeId = '';
+	let nav;
+	// how far the sidebar is pushed up so it never sits on top of the footer
+	let liftBy = 0;
 
 	const slugify = (text) =>
 		text
@@ -51,6 +54,15 @@
 			current = items[items.length - 1].id;
 		}
 		activeId = current;
+		avoidFooter();
+	}
+
+	function avoidFooter() {
+		const footer = document.querySelector('footer');
+		if (!nav || !footer) return (liftBy = 0);
+		const navBottom = nav.offsetTop + nav.offsetHeight;
+		const footerTop = footer.getBoundingClientRect().top;
+		liftBy = Math.max(0, navBottom + 24 - footerTop);
 	}
 
 	let frame;
@@ -113,7 +125,7 @@
 </script>
 
 {#if items.length > 2}
-	<nav class="toc" aria-label="On this page">
+	<nav class="toc" aria-label="On this page" bind:this={nav} style:translate="0 {-liftBy}px">
 		<a class="toc__back" href="/" on:click={back}><ArrowLeft size={16} aria-hidden="true" />Back</a>
 		<p class="toc__title">On this page</p>
 		<ol>
