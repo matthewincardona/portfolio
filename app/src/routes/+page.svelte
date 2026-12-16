@@ -99,17 +99,16 @@
 
 		<div class="hero" id="hero">
 			<div class="hero__inner" id="hero__inner">
+				<p>
+					<strong>Hi, I’m Matthew (⌐■_■)</strong><br />
+				</p>
 				<h1 class="hero__inner__title--des fade-down">
+					<span>Product Designer</span>
+					<span>Frontend Developer</span>
 					<span>Entreprenuer</span>
-					<span>Designer</span>
-					<span>Developer</span>
 				</h1>
 			</div>
 			<div class="hero__descr fade-up">
-				<p>
-					<strong>Hi, I’m Matthew.</strong><br />
-					I'm a web enthusiast who loves building cool things.
-				</p>
 				<!-- <a href="#projects">
 					<p>See My Work</p>
 					<div class="hero__descr-icon">
@@ -485,6 +484,7 @@
 
 	.hero__inner__title--des span {
 		display: block;
+		margin-bottom: 10px;
 	}
 
 	@media (max-width: 768px) {
@@ -499,6 +499,7 @@
 
 		.hero__inner__title--des {
 			margin-left: -5px;
+			white-space: normal;
 		}
 
 		#heroVideo {

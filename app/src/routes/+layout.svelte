@@ -1,5 +1,4 @@
 <script>
-	import { fly } from 'svelte/transition';
 	import Navbar from '../lib/Navbar.svelte';
 	import Footer from '../lib/Footer.svelte';
 	import TableOfContents from '../lib/TableOfContents.svelte';
@@ -37,7 +36,7 @@
 <div class="bg-overlay">
 	<Navbar />
 	<TableOfContents />
-	<main transition:fly={{ y: 200 }}>
+	<main>
 		<slot />
 	</main>
 	<Footer />
