@@ -184,7 +184,7 @@
 			</defs>
 		</svg>
 
-		<div class="extra-projects__card-grid-wrapper">
+		<!-- <div class="extra-projects__card-grid-wrapper">
 			<div style="display: flex; gap: .5em">
 				<Code size="28px" style="fill: #101010; padding-top: 6px" />
 
@@ -211,7 +211,7 @@
 						</a>
 					</div>
 				</div>
-				<!-- <div class="extra-projects__card">
+				<div class="extra-projects__card">
 					<div>
 						<h3>Rochester Greenovation</h3>
 						<p>
@@ -225,7 +225,7 @@
 							<Link size="24px" style="fill: url(#gradient);" />
 						</a>
 					</div>
-				</div> -->
+				</div>
 				<div class="extra-projects__card">
 					<div>
 						<h3>Umami AI</h3>
@@ -302,7 +302,7 @@
 					</div>
 				</div>
 			</div>
-		</div>
+		</div> -->
 	</div>
 </section>
 
@@ -388,6 +388,8 @@
 		position: relative;
 		z-index: 2;
 		margin-top: calc(-1 * var(--slider-overlap));
+		margin-bottom: -60px;
+		padding-bottom: clamp(48px, 6vw, 72px);
 		background: linear-gradient(
 			to bottom,
 			transparent var(--slider-overlap),
