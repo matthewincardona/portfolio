@@ -1,6 +1,6 @@
 <script>
 	import LaptopMockup from '$lib/LaptopMockup.svelte';
-	import mockupScreen from '$lib/assets/mockups/mission-threads-screen.png';
+	import mockupScreen from '$lib/assets/mockups/mission-threads-screen.webp';
 	import Idea from 'carbon-icons-svelte/lib/Idea.svelte';
 	import ListChecked from 'carbon-icons-svelte/lib/ListChecked.svelte';
 	import Microphone from 'carbon-icons-svelte/lib/Microphone.svelte';
@@ -8,6 +8,78 @@
 	import 'svelte-medium-image-zoom/dist/styles.css';
 	import userPersona1 from '$lib/assets/mission threads/persona1.webp';
 	import userPersona2 from '$lib/assets/mission threads/persona2.webp';
+	import searchResults from '$lib/assets/mission threads/search-results.webp';
+	import contribute from '$lib/assets/mission threads/contribute.webp';
+	import myContributions from '$lib/assets/mission threads/my-contributions.webp';
+	import reportIssue from '$lib/assets/mission threads/report-issue.webp';
+	import requestInfo from '$lib/assets/mission threads/request-info.webp';
+
+	// the final design: each card pairs a screen with the features it shows
+	const screens = [
+		{
+			name: 'Scannable search results',
+			intro:
+				'Each result is split into zones so writers can tell at a glance whether it’s worth opening.',
+			features: [
+				'A short description written by the contributor',
+				'Up to 3 in-document matches, with the search term highlighted',
+				'Key facts as label / value pairs: heritage, customer, period, contacts',
+				'A “Request information” entry point when nothing fits'
+			],
+			img: searchResults,
+			alt: 'Search results for “HUD hits”, each result card showing a short description, highlighted matches from inside the document and a key facts column'
+		},
+		{
+			name: 'Contribute a document',
+			intro: 'Uploading takes about two minutes, and only the title is required.',
+			features: [
+				'Drag-and-drop upload for any file type',
+				'AI auto-fills the title, summary, tags and heritage company',
+				'Points of contact added by default, so colleagues know who to ask',
+				'An impact panel showing views, contributor score and the open requests the document answers'
+			],
+			img: contribute,
+			alt: 'Contribute page with a drag-and-drop upload, auto-filled document details and an impact panel'
+		},
+		{
+			name: 'My Contributions',
+			intro:
+				'A home base that shows contributors the value of their work and what needs them next.',
+			features: [
+				'Contributor score and a quarterly leaderboard',
+				'Expertise tags that route matching requests to you',
+				'“Needs your attention” flags outdated or reported content',
+				'Open requests from colleagues, with upvotes',
+				'Document status (Published, In review, Draft, Needs update) with views and helpful ratings'
+			],
+			img: myContributions,
+			alt: 'My Contributions dashboard with a contributor score, stats, documents needing attention and requests matched to the user’s expertise'
+		},
+		{
+			name: 'Report an issue',
+			intro: 'The thumbs-down on a result opens a structured report instead of a dead end.',
+			features: [
+				'Common reasons: outdated, incorrect, missing contact, unsearchable',
+				'Optional details and a newer-version upload',
+				'Routes to the author and the content team',
+				'The reporter is notified when the document is updated'
+			],
+			img: reportIssue,
+			alt: 'Report an issue dialog listing common problems, a details field and an option to be notified when the document is updated'
+		},
+		{
+			name: 'Request information',
+			intro: 'When the knowledge base doesn’t have it, writers can ask the people who might.',
+			features: [
+				'A plain-language request with optional details',
+				'Topic tags route it to colleagues with matching expertise',
+				'Shows who is likely to help before sending',
+				'Posted to open requests, where others can upvote it'
+			],
+			img: requestInfo,
+			alt: 'Request information dialog with a request field, topic tags and the colleagues likely to help'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -24,7 +96,7 @@
 				<LaptopMockup
 					src={mockupScreen}
 					position="top left"
-					alt="Mission Threads search results page, with filters on the left and document results with summaries and points of contact"
+					alt="Mission Threads My Contributions dashboard, with a contributor score, contribution stats and documents that need the user's attention"
 				/>
 			</div>
 			<div class="case-study__container">
@@ -39,6 +111,11 @@
 						Employees relied on this system for government contract applications and daily
 						operations, yet it was difficult to search and maintain. Our goal was to create a
 						structured, intuitive system that simplified access and encouraged engagement.
+					</p>
+					<p>
+						The final design pairs scannable search results with a set of contributor features
+						(quick uploads, a personal dashboard, issue reports and information requests) so the
+						people who know the content are motivated to keep it current.
 					</p>
 				</div>
 				<div>
@@ -234,11 +311,11 @@
 	</section>
 
 	<section>
-		<h2 class="case-study__section-title">Prototypes</h2>
+		<h2 class="case-study__section-title">Early Prototypes</h2>
 		<div class="card">
 			<p>
 				From there, we boiled down our features list to just a few items that we wanted to focus on
-				and created a prototype to present to our stakeholders.
+				and created a first prototype to present to our stakeholders.
 			</p>
 
 			<p><strong>Showcased Features:</strong></p>
@@ -279,20 +356,57 @@
 		</div>
 	</section>
 
+	<!-- final design: search results and contributor features -->
+	<section>
+		<h2 class="case-study__section-title">Final Design</h2>
+		<p>
+			The early prototypes made documents easier to find, but one interview quote kept coming
+			back: <i>"If no one’s using it, why should I bother updating it?"</i> A knowledge base is
+			only as good as the people keeping it current, so the final round of designs focused on
+			contributors as much as searchers.
+		</p>
+		<p>
+			We tightened the search results so good contributions are easy to spot, then designed four
+			contributor flows that make sharing knowledge quick, show contributors their impact, and
+			give everyone a way to flag what’s wrong or ask for what’s missing.
+		</p>
+		{#each screens as screen}
+			<div class="card stage">
+				<div class="stage__copy">
+					<h3>{screen.name}</h3>
+					<p>{screen.intro}</p>
+					<ul>
+						{#each screen.features as feature}
+							<li>{feature}</li>
+						{/each}
+					</ul>
+				</div>
+				<div class="stage__img">
+					<Zoom>
+						<img class="case-study__img" src={screen.img} alt={screen.alt} loading="lazy" />
+					</Zoom>
+				</div>
+			</div>
+		{/each}
+	</section>
+
 	<!-- Future Plans -->
 	<section>
 		<h2 class="case-study__section-title">Project Reflection</h2>
 		<div class="card">
 			<p>
 				Our redesign transformed Peraton’s outdated knowledge base into an intuitive, searchable
-				system with improved document organization and discoverability.
+				system with improved document organization and discoverability, and gave contributors clear
+				reasons and easy ways to keep it up to date.
 			</p>
 
-			<p>However, key challenges emerged that offer opportunities for further refinement:</p>
+			<p>Key challenges remain that offer opportunities for further refinement:</p>
 			<ol>
 				<li>
-					<b>Driving Adoption:</b> Despite improved usability, some employees hesitated to contribute.
-					Future iterations could incorporate onboarding tutorials and incentives to encourage participation.
+					<b>Driving Adoption:</b> Better usability alone didn't get everyone contributing, which led
+					to the contributor score, leaderboard and request routing in the final design. Measuring how
+					those incentives change participation after launch, and adding onboarding for first-time
+					contributors, would be the next step.
 				</li>
 				<li>
 					<b>Iterative Testing:</b> Additional user testing throughout development would have surfaced
@@ -351,6 +465,37 @@
 		margin-top: 8px;
 		margin-bottom: 0;
 	}
+	/* final design: features beside a screenshot, cropped to the top of the screen (same as SBC4E) */
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: 32px;
+		align-items: start;
+		margin-top: 24px;
+	}
+
+	/* position: relative so the zoom library's full-size overlay is clipped too */
+	.stage__img {
+		position: relative;
+		max-height: 420px;
+		overflow: hidden;
+		border-radius: 6px;
+	}
+
+	.stage__img .case-study__img {
+		margin-bottom: 0;
+	}
+
+	.stage ul {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 760px) {
+		.stage {
+			grid-template-columns: 1fr;
+		}
+	}
+
 	/* feature list as pills: plain items are pills, items with sub-items become labelled groups */
 	.pill-list {
 		list-style: none;

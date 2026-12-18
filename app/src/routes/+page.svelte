@@ -20,7 +20,7 @@
 			title: 'Mission Threads',
 			tags: ['UX Researcher', 'UI Designer'],
 			description:
-				'Explore my work on Mission Threads, a redesign of a legacy knowledge management system that empowers contract proposal writers to do their best work in the least amount of time.',
+				'Explore my redesign of Mission Threads, a knowledge base for proposal writers, with scannable search and contributor tools like AI-assisted uploads and expert-routed requests that keep content current.',
 			href: '/mission-threads',
 			img: missionThreads,
 			alt: 'Mission Threads project preview'
